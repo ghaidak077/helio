@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Helio — Architectural Villa Solar, Dubai</title>
+<meta content="Architectural solar for Dubai luxury villas. Matte-black arrays set below the parapet, built to clear HOAs and cut DEWA bills by up to 80%." name="description"/>
+<meta content="#0B0B0B" name="theme-color"/>
+<meta content="Helio — Architectural Villa Solar, Dubai" property="og:title"/>
+<meta content="Solar engineered to disappear into your architecture." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://lh3.googleusercontent.com/aida/ALJJyrAI05NVELTXRL07_3g3j7y0lb4t52EhMc383b0suw8_9-W-zlQMt-1mDl5TIHmIDTNKlqrnc5YUSTa6TydB2UtoSw-W7J4Kh8uMWIdbcsllcYK9P0jjaW_98bYbXgDRmik5PaeEqOJBFQXl7vZjmx13iDpxwy5Tjw0Zby8EOfmaVkzqtu7UY6e5jDx4Ichg_z3Di6Efo3KdDl26xoaaIwxqqZt9oxmpxGrX0tlHlwzB" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B0B'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23C9FF3D'/%3E%3C/svg%3E" rel="icon"/>
+<link as="image" fetchpriority="high" href="https://lh3.googleusercontent.com/aida/ALJJyrAI05NVELTXRL07_3g3j7y0lb4t52EhMc383b0suw8_9-W-zlQMt-1mDl5TIHmIDTNKlqrnc5YUSTa6TydB2UtoSw-W7J4Kh8uMWIdbcsllcYK9P0jjaW_98bYbXgDRmik5PaeEqOJBFQXl7vZjmx13iDpxwy5Tjw0Zby8EOfmaVkzqtu7UY6e5jDx4Ichg_z3Di6Efo3KdDl26xoaaIwxqqZt9oxmpxGrX0tlHlwzB" rel="preload"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=block" rel="stylesheet"/>
+<!-- Three.js CDN -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Tailwind CSS -->
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('helio-theme');if(t=='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<style>
+    :root {
+      --lime: #C9FF3D;
+      --ink: #0B0B0B;
+    }
+    body {
+      background-color: #E7E9EC;
+      color: #0B0B0B;
+      font-family: 'Inter Tight', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    [dir="rtl"] {
+      font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+    }
+    [dir="rtl"] .font-serif {
+      font-style: normal;
+      font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+    }
+    
+    /* Subtle Marquee Animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: 200%;
+      animation: marquee 30s linear infinite;
+    }
+    [dir="rtl"] .animate-marquee {
+      animation-direction: reverse;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Range slider custom thumb */
+    input[type=range] {
+      accent-color: #0B0B0B;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0B0B0B;
+      border: 3px solid #C9FF3D;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    input[type=range]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0B0B0B;
+      border: 3px solid #C9FF3D;
+      cursor: pointer;
+    }
+
+    /* Row Hover Interaction */
+    .feature-row {
+      transition: background-color var(--d-base) var(--e), transform var(--d-base) var(--e);
+    }
+    @media (hover:hover) and (pointer:fine) {
+    .feature-row:hover {
+      background-color: #C9FF3D !important;
+      transform: translateY(-2px);
+    }
+    .feature-row .thumb-preview {
+      opacity: 0;
+      transform: translateY(10px) rotate(4deg) scale(0.9);
+      transition: opacity var(--d-base) var(--e), transform var(--d-base) var(--e);
+      pointer-events: none;
+    }
+    .feature-row:hover .thumb-preview {
+      opacity: 1;
+      transform: translateY(0) rotate(2deg) scale(1);
+    }
+    .feature-row:hover .action-circle {
+      background-color: #0B0B0B;
+      color: #C9FF3D;
+    }
+    
+    }
+
+    /* Chart line animation */
+    .chart-path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset var(--d-panel) var(--e);
+    }
+
+    /* 3D Canvas Cursor */
+    #threeVillaCanvas {
+      cursor: grab;
+    }
+    #threeVillaCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* RTL: Arabic font everywhere (icons excluded), no letter-spacing, mirrored arrows */
+    [dir="rtl"] *:not(.material-symbols-outlined) { font-family: 'IBM Plex Sans Arabic', 'Inter Tight', sans-serif !important; letter-spacing: 0 !important; }
+    [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { line-height: 1.3 !important; }
+    [dir="rtl"] .flip { transform: scaleX(-1); }
+    /* Dark mode */
+    html.dark { color-scheme: dark; }
+    .dark body { background: #060607; color: #f1f1ee; }
+    .dark .bg-white { background: #151517; }
+    .dark .page.bg-white { background: #0c0c0d; }
+    .dark [class*="bg-white/80"] { background: rgba(18,18,20,.82); }
+    .dark [class*="bg-[#F"] { background: #1a1a1d; }
+    .dark .bg-gray-100, .dark .hover\:bg-gray-100:hover { background: #222226; }
+    .dark .bg-gray-200 { background: #2e2e33; }
+    .dark .bg-lime-soft { background: #1c2610; }
+    .dark .bg-emerald-50 { background: #0f2a1d; }
+    .dark .border-emerald-200 { border-color: #14532d; }
+    .dark .text-emerald-700 { color: #6ee7a8; }
+    .dark .text-red-600 { color: #f87171; }
+    .dark .text-ink, .dark .hover\:text-ink:hover, .dark .hover\:text-black:hover { color: #f1f1ee; }
+    .dark [class*="text-ink/"] { color: rgba(241,241,238,.75); }
+    .dark .text-muted { color: #a3a39e; }
+    .dark .text-lime-dark { color: #aeeb1b; }
+    .dark [class*="border-black"] { border-color: rgba(255,255,255,.12); }
+    .dark .border-ink, .dark .hover\:border-black:hover { border-color: #C9FF3D; }
+    .dark .bg-ink { box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+    .dark .bg-lime-accent, .dark .bg-lime-accent *, .dark .feature-row:hover * { color: #0b0b0b; }
+    .dark input[type=range] { accent-color: #C9FF3D; }
+    .dark svg [stroke="#0B0B0B"] { stroke: #C9FF3D; }
+    .dark svg [fill="#0B0B0B"] { fill: #C9FF3D; }
+    .dark svg [stroke="#D1D5DB"] { stroke: #3a3a3f; }
+    .dark svg [fill="#DCFCE7"] { fill: rgba(110,231,168,.15); }
+    .dark svg [fill="#FEE2E2"] { fill: rgba(248,113,113,.15); }
+    /* Hero entrance + depth */
+    @keyframes rise { from { opacity: 0; transform: translateY(var(--rise)); filter: blur(var(--blur)); } }
+    .hero-in > * { animation: rise var(--d-reveal) var(--e) both; }
+    .hero-in > :nth-child(2) { animation-delay: calc(var(--stag) * 2); }
+    .hero-in > :nth-child(3) { animation-delay: calc(var(--stag) * 4); }
+    #heroBg { will-change: transform; transform: scale(1.1); }
+    /* Motion: hero signature, image wipe, staggered reveal (one-shot) */
+    :root { --e: cubic-bezier(.23,1,.32,1); --d-fast:.18s; --d-base:.3s; --d-reveal:.7s; --d-panel:1s; --rise:16px; --blur:8px; --stag:60ms; --lag:.2s; }
+    @keyframes materialize { from { opacity: 0; filter: blur(10px); } }
+    @keyframes settle { from { transform: scale(1.2); } }
+    .hero-word { display: inline-block; animation: materialize 1.1s var(--e) .45s backwards; }
+    #heroBg { animation: settle 1.8s var(--e) backwards; }
+    .js .rv { opacity: 0; translate: 0 var(--rise); filter: blur(var(--blur)); transition: opacity var(--d-reveal) var(--e), translate var(--d-reveal) var(--e), filter var(--d-reveal) var(--e); transition-delay: calc(var(--i,0) * var(--stag)); }
+    .js .rv.in { opacity: 1; translate: 0 0; }
+    .js .rv-img { clip-path: inset(-40px -40px 100% -40px); transition: clip-path var(--d-panel) var(--e); transition-delay: calc(var(--i,0) * var(--stag)); }
+    .js .rv-img.in { clip-path: inset(-40px); }
+    @media (prefers-reduced-motion: reduce) { .js .rv, .js .rv-img { opacity: 1; translate: none; clip-path: none; } }
+    /* Interaction layer */
+    section[id] { scroll-margin-top: 96px; }
+    #progress { position: fixed; inset: 0 0 auto 0; height: 2px; background: #C9FF3D; transform: scaleX(0); transform-origin: left; z-index: 60; pointer-events: none; }
+    [dir="rtl"] #progress { transform-origin: right; }
+    nav a { position: relative; }
+    nav a::after { content: ""; position: absolute; inset-inline: 0; bottom: -4px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--d-base) var(--e); }
+    [dir="rtl"] nav a::after { transform-origin: right; }
+    nav a[aria-current="true"]::after { transform: scaleX(1); }
+    .nudge { display: inline-block; transition: translate var(--d-fast) var(--e); }
+    @keyframes nope { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+    .nope { animation: nope .3s var(--e); border-color: #f87171 !important; }
+    a.rounded-full:not([class*="active:scale"]):active, button.rounded-full:not([class*="active:scale"]):active { scale: .97; }
+    @media (hover: hover) and (pointer: fine) {
+      nav a:hover::after { transform: scaleX(1); }
+      a:hover > .nudge, button:hover > .nudge { translate: 4px 0; }
+      a:hover > .nudge-b, button:hover > .nudge-b { translate: -4px 0; }
+      [dir="rtl"] a:hover > .nudge, [dir="rtl"] button:hover > .nudge { translate: -4px 0; }
+      [dir="rtl"] a:hover > .nudge-b, [dir="rtl"] button:hover > .nudge-b { translate: 4px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .nudge, nav a::after { transition: none; } .nope { animation: none; } }
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee { animation: none !important; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    header a,header button{white-space:nowrap}
+  h1,h2{text-wrap:balance}
+  img{color:transparent}
+  .text-lime-dark{color:#4a6f00}
+  [class*="bg-ink"] .text-lime-dark,[class*="bg-darkcard"] .text-lime-dark,[class*="bg-black"] .text-lime-dark,[class*="bg-[#0"] .text-lime-dark,[class*="bg-[#1"] .text-lime-dark,.bg-lime-accent .text-lime-dark{color:#aeeb1b}
+  .bg-lime-accent .text-lime-dark{color:#0b0b0b}
+
+    /* dark-mode fixes */
+    .dark .bg-bgBackdrop{background:#101012}
+    .dark #steps .bg-white{background:#fff !important}
+    .dark #steps .bg-white .text-muted{color:#4b4b4b}
+
+  :focus-visible{outline:2px solid #0B0B0B;outline-offset:3px;border-radius:6px}
+  .dark :focus-visible,#survey-form :focus-visible,.bg-ink :focus-visible{outline-color:#C9FF3D}
+  .skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:#C9FF3D;color:#0B0B0B;font-weight:700;padding:10px 16px;border-radius:999px;transition:top .2s var(--e)}
+  .skip:focus{top:12px}
+  #threeVillaCanvas{touch-action:pan-y}
+  html{-webkit-tap-highlight-color:transparent;text-size-adjust:100%}
+  @media (max-width:640px){#survey-form input{font-size:16px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+    /* v7 polish: fixes + details */
+    .feature-row ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 28px}
+    .feature-row li{break-inside:avoid}
+    .feature-row h3{text-wrap:balance}
+    @media (min-width:768px){.feature-row>div:nth-child(2){flex:1;justify-content:space-between}.feature-row ul{flex:1}}
+    @media (min-width:1024px) and (max-width:1279px){.feature-row .thumb-preview{display:none}}
+    @media (min-width:1280px){.feature-row>div:nth-child(2){padding-inline-end:12.5rem}.feature-row h3{white-space:nowrap}}
+    .feature-row li{position:relative;padding-inline-start:14px}
+    .feature-row li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+    @media (hover:hover) and (pointer:fine){
+      .dark .feature-row:hover .action-circle,.dark .feature-row:hover .action-circle *{color:#C9FF3D}
+    }
+    .dark [class*="bg-white/90"]{background:rgba(18,18,20,.86)}
+    .dark #steps [class*="bg-white/70"],.dark #steps [class*="bg-white/70"] *{color:#0b0b0b}
+    body{overflow-x:clip}
+    /* v7 motion: blur-unravel grammar (one curve --e, words stagger 55ms, one-shot) */
+    @keyframes numfocus{from{opacity:0;filter:blur(var(--blur))}}
+    .hero-in>h1{animation:none}
+    .sp-w{display:inline-block}
+    .js .sp:not(.in) .sp-w{opacity:0;filter:blur(var(--blur));transform:translateY(.3em)}
+    .js .sp .sp-w{transition:opacity var(--d-reveal) var(--e),filter var(--d-reveal) var(--e),transform var(--d-reveal) var(--e);transition-delay:calc(var(--w,0)*var(--stag))}
+    .js .sp-hero .sp-w{transition-delay:calc(.1s + var(--w,0)*var(--stag))}
+    .js .sp.in .sp-w{opacity:1;filter:blur(0);transform:none}
+    .js .sp.sp-done .sp-w{filter:none;transition:none}
+    .sp .hero-word{animation:none}
+    .js .rv.in{filter:blur(0)}
+    .js .rv:has(.sp){filter:none}
+    .cu{font-variant-numeric:tabular-nums}
+    /* one easing for every utility transition */
+    .transition,.transition-colors,.transition-transform,.transition-all{transition-timing-function:var(--e)}
+    /* v7 motion: section panel mask-reveal + typed secondary text */
+    .js .sec-p{clip-path:inset(6% 3% 6% 3% round 48px);opacity:0;transform:translateY(32px) scale(.98);transition:clip-path var(--d-panel) var(--e),opacity var(--d-reveal) var(--e),transform var(--d-panel) var(--e)}
+    .js .sec-p .sp .sp-w{transition-delay:calc(var(--lag) + var(--w,0)*var(--stag))}
+    .js .sec-p .rv{transition-delay:calc(var(--lag) + var(--i,0)*var(--stag))}
+    .js .sec-p.sec-on{clip-path:inset(-60px round 48px);opacity:1;transform:none}
+    .tw .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .tw .th{visibility:hidden}
+    .tw .tc{display:inline-block;width:0;position:relative}
+    .tw.tw-run .tc::after{content:"";position:absolute;inset-inline-start:1px;top:-.9em;height:1.1em;width:2px;border-radius:1px;background:currentColor;opacity:.75}
+    @media (prefers-reduced-motion:reduce){.js .sec-p{clip-path:none;opacity:1;transform:none;transition:none}}
+    .cu.cu-go{animation:numfocus var(--d-reveal) var(--e) both}
+    [data-count]{animation:numfocus var(--d-reveal) var(--e) .35s backwards}
+    @media (prefers-reduced-motion:reduce){.js .sp .sp-w{opacity:1;filter:none;transform:none;transition:none}.js .rv{filter:none}[data-count],.cu.cu-go{animation:none}}
+    #steps [class*="rounded-full"][class*="font-mono"]{white-space:nowrap;flex-shrink:0}
+    .dark #steps .bg-gray-100{background:#eef0e8}
+    .dark #steps .bg-gray-100,.dark #steps [class*="bg-white/70"]{color:#0b0b0b}
+    .feature-row:focus-within{outline:2px solid #0B0B0B;outline-offset:2px}
+    .dark .feature-row:focus-within{outline-color:#C9FF3D}
+</style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter Tight,-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.invisible{visibility:hidden}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.-top-12{top:-3rem}.bottom-4{bottom:1rem}.end-16{inset-inline-end:4rem}.end-4{inset-inline-end:1rem}.start-3{inset-inline-start:.75rem}.start-4{inset-inline-start:1rem}.top-1\/4{top:25%}.top-3{top:.75rem}.top-4{top:1rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.aspect-\[4\/5\]{aspect-ratio:4/5}.h-0\.5{height:.125rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-28{height:7rem}.h-3{height:.75rem}.h-44{height:11rem}.h-52{height:13rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[480px\]{height:480px}.h-full{height:100%}.min-h-4{min-height:1rem}.min-h-\[290px\]{min-height:290px}.min-h-\[40px\]{min-height:40px}.min-h-\[500px\]{min-height:500px}.min-h-\[560px\]{min-height:560px}.min-h-screen{min-height:100svh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-3{width:.75rem}.w-44{width:11rem}.w-8{width:2rem}.w-full{width:100%}.w-px{width:1px}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.max-w-\[1440px\]{max-width:1440px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.rotate-2{--tw-rotate:2deg}.rotate-2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-12>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem*var(--tw-space-y-reverse))}.space-y-16>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(4rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(4rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-black\/10>:not([hidden])~:not([hidden]){border-color:rgba(0,0,0,.1)}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:24px}.rounded-4xl{border-radius:32px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-t{border-top-width:1px}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-black\/10{border-color:rgba(0,0,0,.1)}.border-black\/15{border-color:rgba(0,0,0,.15)}.border-black\/20{border-color:rgba(0,0,0,.2)}.border-black\/5{border-color:rgba(0,0,0,.05)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-ink{--tw-border-opacity:1;border-color:rgb(11 11 11/var(--tw-border-opacity,1))}.border-lime-accent{--tw-border-opacity:1;border-color:rgb(201 255 61/var(--tw-border-opacity,1))}.border-lime-accent\/20{border-color:rgba(201,255,61,.2)}.border-lime-accent\/30{border-color:rgba(201,255,61,.3)}.border-lime-dark\/30{border-color:rgba(174,235,27,.3)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.bg-\[\#090807\]{--tw-bg-opacity:1;background-color:rgb(9 8 7/var(--tw-bg-opacity,1))}.bg-\[\#111\]{--tw-bg-opacity:1;background-color:rgb(17 17 17/var(--tw-bg-opacity,1))}.bg-\[\#12100d\]{--tw-bg-opacity:1;background-color:rgb(18 16 13/var(--tw-bg-opacity,1))}.bg-\[\#16210a\]{--tw-bg-opacity:1;background-color:rgb(22 33 10/var(--tw-bg-opacity,1))}.bg-\[\#F8F9FA\]{--tw-bg-opacity:1;background-color:rgb(248 249 250/var(--tw-bg-opacity,1))}.bg-\[\#F9F9F9\]{--tw-bg-opacity:1;background-color:rgb(249 249 249/var(--tw-bg-opacity,1))}.bg-\[\#FAFAFA\]{--tw-bg-opacity:1;background-color:rgb(250 250 250/var(--tw-bg-opacity,1))}.bg-\[\#FBFBFB\]{--tw-bg-opacity:1;background-color:rgb(251 251 251/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-bgBackdrop{--tw-bg-opacity:1;background-color:rgb(236 236 236/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-darkcard{--tw-bg-opacity:1;background-color:rgb(20 20 20/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-gray-400{--tw-bg-opacity:1;background-color:rgb(156 163 175/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(11 11 11/var(--tw-bg-opacity,1))}.bg-lime-accent{--tw-bg-opacity:1;background-color:rgb(201 255 61/var(--tw-bg-opacity,1))}.bg-lime-accent\/10{background-color:rgba(201,255,61,.1)}.bg-lime-accent\/15{background-color:rgba(201,255,61,.15)}.bg-lime-dark{--tw-bg-opacity:1;background-color:rgb(174 235 27/var(--tw-bg-opacity,1))}.bg-lime-soft{--tw-bg-opacity:1;background-color:rgb(246 255 224/var(--tw-bg-opacity,1))}.bg-red-400{--tw-bg-opacity:1;background-color:rgb(248 113 113/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.from-\[\#1e1c18\]{--tw-gradient-from:#1e1c18 var(--tw-gradient-from-position);--tw-gradient-to:rgba(30,28,24,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/80{--tw-gradient-from:rgba(0,0,0,.8) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/90{--tw-gradient-from:rgba(0,0,0,.9) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-\[\#100f0c\]{--tw-gradient-to:rgba(16,15,12,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#100f0c var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-black\/20{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(0,0,0,.2) var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-black\/30{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(0,0,0,.3) var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-\[\#080706\]{--tw-gradient-to:#080706 var(--tw-gradient-to-position)}.to-black\/50{--tw-gradient-to:rgba(0,0,0,.5) var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.bg-cover{background-size:cover}.bg-center{background-position:50%}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-20{padding-bottom:5rem}.pb-8{padding-bottom:2rem}.pt-1\.5{padding-top:.375rem}.pt-16{padding-top:4rem}.pt-2{padding-top:.5rem}.pt-28{padding-top:7rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.text-start{text-align:start}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:Inter Tight,-apple-system,BlinkMacSystemFont,sans-serif}.font-serif{font-family:"Instrument Serif",Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12vw\]{font-size:12vw}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.05\]{line-height:1.05}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.03em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-black\/20{color:rgba(0,0,0,.2)}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(11 11 11/var(--tw-text-opacity,1))}.text-ink\/60{color:hsla(0,0%,4%,.6)}.text-ink\/70{color:hsla(0,0%,4%,.7)}.text-ink\/80{color:hsla(0,0%,4%,.8)}.text-lime-accent{--tw-text-opacity:1;color:rgb(201 255 61/var(--tw-text-opacity,1))}.text-lime-dark{--tw-text-opacity:1;color:rgb(174 235 27/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(110 110 110/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/40{color:hsla(0,0%,100%,.4)}.text-white\/50{color:hsla(0,0%,100%,.5)}.text-white\/60{color:hsla(0,0%,100%,.6)}.text-white\/70{color:hsla(0,0%,100%,.7)}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/\[0\.035\]{color:hsla(0,0%,100%,.035)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-white\/50::-moz-placeholder{color:hsla(0,0%,100%,.5)}.placeholder-white\/50::placeholder{color:hsla(0,0%,100%,.5)}.accent-\[\#C9FF3D\]{accent-color:#c9ff3d}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-black\/5{--tw-shadow-color:rgba(0,0,0,.05);--tw-shadow:var(--tw-shadow-colored)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-2xl{--tw-backdrop-blur:blur(40px)}.backdrop-blur-2xl,.backdrop-blur-md{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem}.hover\:-translate-y-1:hover,.hover\:rotate-0:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:rotate-0:hover{--tw-rotate:0deg}.hover\:border-black:hover{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.hover\:bg-gray-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.hover\:bg-lime-hover:hover{--tw-bg-opacity:1;background-color:rgb(184 244 40/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-black:hover{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(11 11 11/var(--tw-text-opacity,1))}.focus\:border-lime-accent:focus{--tw-border-opacity:1;border-color:rgb(201 255 61/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9}.active\:scale-90:active,.active\:scale-95:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:top-20{top:5rem}.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:aspect-square{aspect-ratio:1/1}.sm\:h-\[520px\]{height:520px}.sm\:flex-initial{flex:0 1 auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:gap-12{gap:3rem}.sm\:gap-8{gap:2rem}.sm\:space-y-24>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(6rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(6rem*var(--tw-space-y-reverse))}.sm\:whitespace-nowrap{white-space:nowrap}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-10{padding-left:2.5rem;padding-right:2.5rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[1\.75rem\]{font-size:1.75rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:col-span-4{grid-column:span 4/span 4}.md\:col-span-5{grid-column:span 5/span 5}.md\:col-span-7{grid-column:span 7/span 7}.md\:col-span-8{grid-column:span 8/span 8}.md\:h-\[560px\]{height:560px}.md\:min-h-\[660px\]{min-height:660px}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:flex-nowrap{flex-wrap:nowrap}.md\:items-end{align-items:flex-end}.md\:items-center{align-items:center}.md\:gap-14{gap:3.5rem}.md\:rounded-4xl{border-radius:32px}.md\:p-12{padding:3rem}.md\:p-14{padding:3.5rem}.md\:px-8{padding-left:2rem;padding-right:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:h-12{height:3rem}.lg\:min-h-\[720px\]{min-height:720px}.lg\:translate-y-8{--tw-translate-y:2rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1280px){.xl\:gap-8{gap:2rem}.xl\:text-3xl{font-size:1.875rem;line-height:2.25rem}.xl\:text-7xl{font-size:4.5rem;line-height:1}}</style>
+</head>
+<body class="min-h-screen">
+<a class="skip" href="#main">Skip to content</a>
+<!-- Outer Browser / OS Frame Container -->
+<div class="page w-full max-w-[1440px] mx-auto bg-white flex flex-col relative">
+<!-- FLOATING GLASS NAV PILL -->
+<header class="sticky top-4 z-50 px-4 sm:px-8 mt-2 pointer-events-none">
+<div class="max-w-6xl mx-auto gap-6 backdrop-blur-xl bg-white/80 border border-black/10 rounded-full px-4 sm:px-6 py-3 flex items-center justify-between shadow-lg shadow-black/5 pointer-events-auto">
+<!-- Logo -->
+<a class="flex items-center gap-2 group shrink-0" href="#">
+<span class="font-extrabold tracking-tighter text-lg text-ink font-sans">Helio<span class="text-lime-dark">.</span></span>
+</a>
+<!-- Desktop Links -->
+<nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-ink whitespace-nowrap">
+<a class="hover:text-black transition-colors" data-i18n="nav_why" href="#why-helio">Why Helio</a>
+<a class="hover:text-black transition-colors" href="#simulator">3D Simulator</a>
+<a class="hover:text-black transition-colors" data-i18n="nav_calc" href="#calculator">Savings Calculator</a>
+<a class="hover:text-black transition-colors" data-i18n="nav_steps" href="#steps">4-Step Process</a>
+<a class="hover:text-black transition-colors" data-i18n="nav_services" href="#services">Systems</a>
+</nav>
+<!-- CTA Button -->
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Toggle dark mode" class="px-3 py-2 min-h-[40px] rounded-full bg-white hover:bg-gray-100 text-ink border border-black/10 transition-colors flex items-center" id="themeToggle">
+<span class="material-symbols-outlined text-sm">dark_mode</span>
+</button>
+<button aria-label="Toggle Arabic / English" class="px-3 py-2 min-h-[40px] rounded-full bg-white hover:bg-gray-100 text-ink font-semibold text-xs border border-black/10 transition-colors flex items-center gap-1" id="langToggle">
+<span class="material-symbols-outlined text-sm">language</span>
+<span id="langLabel">العربية</span>
+</button>
+<a class="inline-flex items-center gap-1.5 bg-lime-accent hover:bg-lime-hover text-ink text-xs sm:text-sm font-bold px-4 sm:px-5 py-2 rounded-full transition shadow-sm active:scale-95" href="#calculator">
+<span data-i18n="nav_cta">Get Started</span>
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</a>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main id="main" class="flex-1 flex flex-col space-y-16 sm:space-y-24 pt-4 pb-20">
+<!-- 1. HERO SECTION -->
+<section class="px-3 sm:px-6 md:px-8 pt-2">
+<div class="relative w-full rounded-3xl md:rounded-4xl min-h-[560px] md:min-h-[660px] lg:min-h-[720px] bg-[#111] overflow-hidden flex flex-col justify-between p-6 sm:p-10 md:p-14 border border-black/10 text-white shadow-xl">
+<!-- Cinematic Villa Aerial Background with Golden Hour Sky -->
+<div id="heroBg" class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrAI05NVELTXRL07_3g3j7y0lb4t52EhMc383b0suw8_9-W-zlQMt-1mDl5TIHmIDTNKlqrnc5YUSTa6TydB2UtoSw-W7J4Kh8uMWIdbcsllcYK9P0jjaW_98bYbXgDRmik5PaeEqOJBFQXl7vZjmx13iDpxwy5Tjw0Zby8EOfmaVkzqtu7UY6e5jDx4Ichg_z3Di6Efo3KdDl26xoaaIwxqqZt9oxmpxGrX0tlHlwzB'); filter: brightness(0.65) saturate(1.15);"></div>
+<!-- Vignette Gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/50"></div>
+<!-- Giant Ghost Word "SOLAR ENERGY" occluded in background -->
+<div class="absolute top-1/4 sm:top-20 inset-x-0 flex justify-center pointer-events-none select-none z-0">
+<span class="font-sans font-extrabold text-[12vw] tracking-tighter text-white/[0.035] uppercase whitespace-nowrap leading-none">
+              SOLAR ENERGY
+            </span>
+</div>
+<!-- Bottom Split Layout -->
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mt-auto pt-28">
+<!-- Bottom Left: Headline & CTA -->
+<div class="lg:col-span-7 space-y-6 hero-in">
+<h1 class="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-sans font-bold tracking-tighter text-white leading-[1.05]">
+                <span class="sm:whitespace-nowrap">Solar engineered to</span> <br class="hidden sm:inline"/>
+<span class="hero-word font-serif italic font-normal text-lime-accent" data-i18n="hero_italic">disappear</span>
+</h1>
+<p class="text-base sm:text-lg md:text-xl text-white/80 max-w-xl font-normal leading-relaxed" data-i18n="hero_sub">
+                Bespoke, matte-black solar arrays set flush below the parapet line. Designed to clear master-community HOAs while slashing DEWA bills by up to 80%.
+              </p>
+<div class="pt-2 flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center gap-2 bg-lime-accent hover:bg-lime-hover text-ink font-bold text-sm sm:text-base px-6 py-3.5 rounded-full transition shadow-lg active:scale-95" href="#calculator">
+<span data-i18n="hero_cta">See Your Savings</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 text-sm font-semibold px-5 py-3.5 rounded-full transition" href="#why-helio">
+<span data-i18n="hero_secondary">Architectural Specs</span>
+</a>
+</div>
+</div>
+<!-- Bottom Right: Frosted Glass Stat Cards & Laurel Badges -->
+<div class="lg:col-span-5 flex flex-col gap-4 hero-in">
+<!-- Two Glass Stat Cards -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-black/40 backdrop-blur-xl border border-white/20 p-4 sm:p-5 rounded-3xl text-start">
+<div class="text-2xl sm:text-[1.75rem] xl:text-3xl whitespace-nowrap font-extrabold text-white tracking-tight tabular-nums" data-count>35%</div>
+<div class="text-xs sm:text-sm text-white/70 font-medium mt-1" data-i18n="hero_stat1">Average Immediate Energy Offset</div>
+<div class="text-[10px] text-lime-accent font-mono mt-2 uppercase tracking-wide">DEWA Tier 3 Relief</div>
+</div>
+<div class="bg-black/40 backdrop-blur-xl border border-white/20 p-4 sm:p-5 rounded-3xl text-start">
+<div class="text-2xl sm:text-[1.75rem] xl:text-3xl whitespace-nowrap font-extrabold text-white tracking-tight tabular-nums" data-count>AED 280k</div>
+<div class="text-xs sm:text-sm text-white/70 font-medium mt-1" data-i18n="hero_stat2">25-Yr Net Villa Savings</div>
+<div class="text-[10px] text-lime-accent font-mono mt-2 uppercase tracking-wide">Illustrative model</div>
+</div>
+</div>
+<!-- Three Laurel Award Badges -->
+<div class="bg-black/40 backdrop-blur-xl border border-white/15 p-4 rounded-3xl flex items-center justify-between gap-2 text-center">
+<div class="flex-1 px-1">
+<div class="text-base sm:text-lg font-bold text-lime-accent tracking-tight tabular-nums" data-count>7.8x</div>
+<div class="text-[10px] text-white/70 leading-tight mt-0.5">Lifetime ROI</div>
+<div class="text-[9px] text-white/40 mt-0.5">Concept figure</div>
+</div>
+<div class="w-px h-8 bg-white/15"></div>
+<div class="flex-1 px-1">
+<div class="text-base sm:text-lg font-bold text-lime-accent tracking-tight tabular-nums" data-count>100%</div>
+<div class="text-[10px] text-white/70 leading-tight mt-0.5">Waterproof Safe</div>
+<div class="text-[9px] text-white/40 mt-0.5">No screw holes</div>
+</div>
+<div class="w-px h-8 bg-white/15"></div>
+<div class="flex-1 px-1">
+<div class="text-base sm:text-lg font-bold text-lime-accent tracking-tight tabular-nums" data-count>55°C</div>
+<div class="text-[10px] text-white/70 leading-tight mt-0.5">Heat Modelled</div>
+<div class="text-[9px] text-white/40 mt-0.5">TOPCon bifacial</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. TRUST MARQUEE (COMMUNITIES) -->
+<section class="border-y border-black/5 py-6 overflow-hidden bg-white select-none">
+<div class="text-center mb-3">
+<p class="text-xs font-semibold text-muted" data-i18n="marquee_label">
+            Communities we design for &amp; comply with
+          </p>
+</div>
+<div class="relative w-full overflow-hidden flex">
+<div class="animate-marquee whitespace-nowrap flex items-center gap-10 md:gap-14 text-xl sm:text-2xl md:text-3xl font-extrabold text-ink/80 tracking-tighter">
+<span>EMIRATES HILLS</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>DUBAI HILLS ESTATE</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>PALM JUMEIRAH</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>JUMEIRAH GOLF ESTATES</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>ARABIAN RANCHES</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>AL BARARI</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>DISTRICT ONE</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<!-- Repeated for seamless loop -->
+<span>EMIRATES HILLS</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>DUBAI HILLS ESTATE</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>PALM JUMEIRAH</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>JUMEIRAH GOLF ESTATES</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>ARABIAN RANCHES</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>AL BARARI</span>
+<span class="text-lime-dark text-lg">&bull;</span>
+<span>DISTRICT ONE</span>
+</div>
+</div>
+</section>
+<!-- 3. "WHY VILLA OWNERS CHOOSE HELIO" + INTERACTIVE HOVER ROWS -->
+<section class="px-4 sm:px-8 max-w-7xl mx-auto w-full" id="why-helio">
+<!-- Section Header -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end mb-12">
+<div class="md:col-span-7">
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tighter text-ink leading-tight">
+              Why Dubai Villa Owners <br/>
+              Choose Helio <span class="font-serif italic font-normal text-muted">Architecture</span>
+</h2>
+</div>
+<div class="md:col-span-5">
+<p class="text-muted text-base leading-relaxed" data-i18n="why_sub">
+              Standard commercial installers bolt reflective silver racks into your waterproofing. We integrate matte-black TOPCon cells below parapet sightlines with zero drilling.
+            </p>
+</div>
+</div>
+<!-- 3 Tall Rounded Image Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="group relative rounded-4xl overflow-hidden aspect-[4/5] bg-gray-100 shadow-md">
+<img loading="lazy" decoding="async" alt="Dubai Villa Parapet Solar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv_7b_130erCvQov7tCG9-DcNgtkFEbKCxoEmz13PTad4t26V2OiOYlxpS0AzUCJyM_mfJvnEhZ1bYSbvyQZ7aBNgO9zvXFjoQojTWuqnoAHcYeys9xw-U8HeZ22KiKj4LTGbcYaqJ5bDMI8DxfDnK-rM_C7AH-KkiIm_EeRSAwbXPn8SuEZaV5yxebAxwctTLzXejuftmnA4qmQtwMwcLfjN-GcPXq7x3huUdVCE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end text-white">
+<span class="text-xs font-bold uppercase tracking-wider text-lime-accent">Zero Sightline Impact</span>
+<h3 class="text-xl font-bold mt-1">Hidden Below Parapet</h3>
+<p class="text-xs text-white/80 mt-1">Concealed from driveway and street view.</p>
+</div>
+</div>
+<div class="group relative rounded-4xl overflow-hidden aspect-[4/5] bg-gray-100 shadow-md">
+<img loading="lazy" decoding="async" alt="Aerodynamic Wind Tested Solar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEoqfdT7pCVCZLJ7rYgZTjzLDHGzdVZB1dv-mbC87tFFtd4eCroYXx4qPX9KmtoARfrx8EvTq62vl3nTTM-D5tp1venoYK1pcckTHpO1UsusDdaNljsWMH05lC_fKel1G5j0e_JpxHfzsNE6ecwzbTuJalcIOy2aasw48dE_fxSAOBxA8yANDXB7BkmbCtKYjuff4cw8ibTf8LBAUMITwExveGslOv0uIAfPOvml8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end text-white">
+<span class="text-xs font-bold uppercase tracking-wider text-lime-accent">Wind-Tunnel Tested</span>
+<h3 class="text-xl font-bold mt-1">Aerodynamic Ballast</h3>
+<p class="text-xs text-white/80 mt-1">Holds fast in 160 km/h shamals with zero roof penetration.</p>
+</div>
+</div>
+<div class="group relative rounded-4xl overflow-hidden aspect-[4/5] bg-gray-100 shadow-md">
+<img loading="lazy" decoding="async" alt="Luxury Villa Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClb3u40iB7n9IGWBqvfPs1p9fITjWXuusn71A4pF7v-cdbFU9msPVjDx7lenzhVEUNWHLvIjSTIFOlbY15VY2xA4YTp7h54Ez17rLpSuguLugZ9JB8ZsbxC3WxOPikZX4DhYin4SdY1ua4kHAomljPuvWLUqVRfm61pKP84JTgT-KKiGqJk35CZO-7TUWJy-341YqJoPlX2-u5KDpZLXVehafhvwn_pHOz4KQBKIM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end text-white">
+<span class="text-xs font-bold uppercase tracking-wider text-lime-accent">Fast HOA Pass</span>
+<h3 class="text-xl font-bold mt-1">Developer Compliant</h3>
+<p class="text-xs text-white/80 mt-1">Pre-formatted submittals for master developers.</p>
+</div>
+</div>
+</div>
+<!-- 5 Full-Width List Rows with Hover Slide-Out Image -->
+<div class="space-y-3">
+<!-- Row 1 -->
+<div class="feature-row relative rounded-3xl p-5 sm:p-6 bg-lime-soft border border-black/5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="action-circle w-12 h-12 rounded-full bg-white text-ink border border-black/10 flex items-center justify-center shrink-0 transition-colors">
+<span class="material-symbols-outlined text-2xl">trending_down</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">Lower DEWA Bills</h3>
+</div>
+<div class="flex items-center gap-6 sm:gap-12 text-sm text-ink/80">
+<ul class="flex flex-wrap font-medium text-xs sm:text-sm">
+<li>Offset high Tier 3 &amp; 4 tariffs</li>
+<li>DEWA Shams Net-metering credit</li>
+<li>Up to 80% monthly cooling savings</li>
+</ul>
+<span class="material-symbols-outlined text-lg shrink-0">arrow_outward</span>
+</div>
+<!-- Tilted thumbnail preview floating on hover -->
+<div class="thumb-preview absolute end-16 -top-12 z-20 w-44 h-28 rounded-2xl overflow-hidden shadow-2xl border-2 border-white hidden lg:block">
+<img loading="lazy" decoding="async" alt="DEWA Solar bill preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn-2Qcg7kl3oJBwjJunIgAhgS2pO1s6jak6OWZk4eTCMCeLj847Rwcq7Nsp3oRIWxJIr3ADN3GHLd8n0E2d_0kLSOzwN7sE02CWTLY4I1E1sA7XtnEB1SGS8uSS4UxzCkbiGFLYvstKKde5qyxRd0ZNZmpiE5uOB7WGGQAuUCMpKDnisLmJel39-8QS8YdAGxsTdezzlQmgaFmZglAiI6GEe8ciJl_tTYDkI1VCKI"/>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="feature-row relative rounded-3xl p-5 sm:p-6 bg-[#FAFAFA] border border-black/5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="action-circle w-12 h-12 rounded-full bg-white text-ink border border-black/10 flex items-center justify-center shrink-0 transition-colors">
+<span class="material-symbols-outlined text-2xl">visibility_off</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">Invisible From The Street</h3>
+</div>
+<div class="flex items-center gap-6 sm:gap-12 text-sm text-ink/80">
+<ul class="flex flex-wrap font-medium text-xs sm:text-sm">
+<li>Low 10° tilt ballasted geometry</li>
+<li>Matte-black anti-glare glass</li>
+<li>Concealed raceways &amp; cable trays</li>
+</ul>
+<span class="material-symbols-outlined text-lg shrink-0">arrow_outward</span>
+</div>
+<div class="thumb-preview absolute end-16 -top-12 z-20 w-44 h-28 rounded-2xl overflow-hidden shadow-2xl border-2 border-white hidden lg:block">
+<img loading="lazy" decoding="async" alt="Roof angle preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFDdrskTyOGjc_io66b-6dvH7v4VahB-2xKTfiJCqnfNangeFVbh1WTN7xJftxVeQAnPvqttpdSbmdNUbAIq9k067cIcEC1FiZ7pnRuwx4BFpZITCc3tOkESenhuhkgLfu-iIh_j5oQ-YpUxMOe1NJo5_VHCiPvHx6_sIqXnWA6xQVb1MNGb-HZxShbBFB6k0qxeH-f7Xs5qANEKsEx-FnzLsUL5znTUt4aDx_LYY"/>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="feature-row relative rounded-3xl p-5 sm:p-6 bg-[#FAFAFA] border border-black/5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="action-circle w-12 h-12 rounded-full bg-white text-ink border border-black/10 flex items-center justify-center shrink-0 transition-colors">
+<span class="material-symbols-outlined text-2xl">shield</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">Roof Stays Waterproof</h3>
+</div>
+<div class="flex items-center gap-6 sm:gap-12 text-sm text-ink/80">
+<ul class="flex flex-wrap font-medium text-xs sm:text-sm">
+<li>Zero anchor penetrations</li>
+<li>EPDM elastomeric protection pads</li>
+<li>Original builder warranty remains intact</li>
+</ul>
+<span class="material-symbols-outlined text-lg shrink-0">arrow_outward</span>
+</div>
+<div class="thumb-preview absolute end-16 -top-12 z-20 w-44 h-28 rounded-2xl overflow-hidden shadow-2xl border-2 border-white hidden lg:block">
+<img loading="lazy" decoding="async" alt="Membrane pad preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQzm1lWUtLpuJiINsba_Xt3xW8_xfZcCP9JRrBnqDXpZM0ji8-owuatsqPvhxqg6kuq0Cj2W95CmMs6mPqVxCqQJprM934LYOF2yTOLVk2HDdUpJJawvdYFLLiYDR96o6JB2gEm6T4ScvasGsa01o6YVwQZP8ysT7UcxTYZi-AIHXVCAGwlLZtoWO8jBuRzHLf7Yq6SGjR17dJGlDLd_HXUUuegoN0FnZmnqngc_M"/>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="feature-row relative rounded-3xl p-5 sm:p-6 bg-[#FAFAFA] border border-black/5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="action-circle w-12 h-12 rounded-full bg-white text-ink border border-black/10 flex items-center justify-center shrink-0 transition-colors">
+<span class="material-symbols-outlined text-2xl">thermostat</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">Heat-Tolerant Panels</h3>
+</div>
+<div class="flex items-center gap-6 sm:gap-12 text-sm text-ink/80">
+<ul class="flex flex-wrap font-medium text-xs sm:text-sm">
+<li>N-Type TOPCon technology</li>
+<li>Superior -0.30%/°C thermal coefficient</li>
+<li>Under-panel convection airflow gaps</li>
+</ul>
+<span class="material-symbols-outlined text-lg shrink-0">arrow_outward</span>
+</div>
+<div class="thumb-preview absolute end-16 -top-12 z-20 w-44 h-28 rounded-2xl overflow-hidden shadow-2xl border-2 border-white hidden lg:block">
+<img loading="lazy" decoding="async" alt="Heat solar cell preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSNyF8-jWHvr0Ijri6er7a3fUv8p24LgurFKgKRMLzMo4e34hcGQpjAOs3dP5v7lG-0O6cR9T2tSnLZyIJ1XmGG-Ss5dIN8PnBoyIEzwX5iRQzEx3EdCVfUuHM_mwOR6YYGFmOlicEkvklV5R8lwKVlll3MKTDQTdXHrzF6-eN82ZDpuFQ_fBUw16EGGYnpexejSqbqUpwzqVVDXvkzxH_vt2gVIWR0Xr4YEW2GQM"/>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="feature-row relative rounded-3xl p-5 sm:p-6 bg-[#FAFAFA] border border-black/5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="action-circle w-12 h-12 rounded-full bg-white text-ink border border-black/10 flex items-center justify-center shrink-0 transition-colors">
+<span class="material-symbols-outlined text-2xl">task_alt</span>
+</div>
+<h3 class="text-xl sm:text-2xl font-bold tracking-tight text-ink">Built For Community Approval</h3>
+</div>
+<div class="flex items-center gap-6 sm:gap-12 text-sm text-ink/80">
+<ul class="flex flex-wrap font-medium text-xs sm:text-sm">
+<li>Pre-certified drawings for Dubai HOAs</li>
+<li>Civil Defense &amp; DEWA NOC filings handled</li>
+<li>100% first-pass submission record</li>
+</ul>
+<span class="material-symbols-outlined text-lg shrink-0">arrow_outward</span>
+</div>
+<div class="thumb-preview absolute end-16 -top-12 z-20 w-44 h-28 rounded-2xl overflow-hidden shadow-2xl border-2 border-white hidden lg:block">
+<img loading="lazy" decoding="async" alt="NOC permit preview" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQXCatTgjTmNKdOjT0xdKIogPR1jNWfChFRVyUi5x2VoAXDrsv_1bAPeh_joDkB5yGMLAg5MnvBSwM3NLEGc4Lc81U4VG65X3Rbarh-e-9nf3JsPrjiAdUfUaKTFKjZs_Uf9-asn21BpXhGAQuvB_K0Kk8cvWQ7JQOEQz83ldocVnLxYSD0ZsKO4Qv0-2zq5tEc3GA-Jharn9LkgvylHqCkJU29FbdZukdrsB_hps"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 3.5 INTERACTIVE 3D ROOF TILT & PARAPET SIGHTLINE SIMULATOR -->
+<section class="px-4 sm:px-8 max-w-7xl mx-auto w-full" id="simulator">
+<div class="bg-[#12100d] rounded-4xl p-6 sm:p-10 md:p-12 border border-black/20 text-white shadow-2xl relative overflow-hidden">
+<!-- Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 relative z-10">
+<div class="max-w-2xl space-y-3">
+<div class="inline-flex items-center gap-2 text-lime-accent text-xs font-mono font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-lime-accent animate-ping"></span>
+            3D DIGITAL TWIN · ZERO SIGHTLINE ARCHITECTURE
+          </div>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tighter text-white leading-tight">
+            Simulate roof tilt vs. <span class="font-serif italic font-normal text-lime-accent">parapet sightline.</span>
+</h2>
+<p class="text-white/70 text-sm sm:text-base leading-relaxed">
+            Toggle between 10° low-profile architectural ballast (invisible from street level) and standard 25°–35° commercial utility tilt to see how Helio preserves villa luxury aesthetics.
+          </p>
+</div>
+<div class="flex items-center gap-2 text-xs font-mono text-white/50 bg-white/5 px-3.5 py-2 rounded-2xl border border-white/10 shrink-0">
+<span class="material-symbols-outlined text-lime-accent text-base">3d_rotation</span>
+<span>Drag to rotate 3D villa · Ctrl + scroll to zoom</span>
+</div>
+</div>
+<!-- 3D Canvas + HUD Wrapper -->
+<div class="relative w-full rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#090807]">
+<!-- The Interactive 3D Canvas Viewport -->
+<div class="w-full h-[480px] sm:h-[520px] md:h-[560px] relative overflow-hidden bg-radial from-[#1e1c18] via-[#100f0c] to-[#080706]" id="threeVillaContainer">
+<canvas class="w-full h-full block" id="threeVillaCanvas"></canvas>
+<!-- Overlay prompt when hovering -->
+<div class="absolute bottom-4 start-4 z-20 pointer-events-none flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-[11px] text-white/70 font-mono">
+<span class="w-2 h-2 rounded-full bg-lime-accent"></span>
+<span>Interactive 3D Villa Model · Move mouse to orbit</span>
+</div>
+</div>
+<!-- Real-time HUD Status Overlay (Top-Right) -->
+<div class="absolute top-4 end-4 z-20 pointer-events-none flex flex-col gap-2.5 max-w-xs">
+<div class="bg-black/75 backdrop-blur-xl border border-white/15 rounded-2xl p-3.5 shadow-xl space-y-2">
+<div class="flex items-center justify-between text-[11px] font-mono">
+<span class="text-white/60">TILT ANGLE</span>
+<span class="text-lime-accent font-bold text-sm" id="hudTiltDeg">10.0°</span>
+</div>
+<div class="pt-1.5 border-t border-white/10">
+<div class="text-[10px] uppercase font-mono text-white/50 tracking-wider">Street Sightline Status</div>
+<div class="text-xs font-bold mt-0.5 flex items-center gap-1.5" id="hudSightlineStatus">
+<span class="w-2 h-2 rounded-full bg-lime-accent inline-block"></span>
+<span class="text-lime-accent">100% Invisible below parapet</span>
+</div>
+</div>
+<div class="pt-1.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+<span class="text-white/60">Irradiance Efficiency</span>
+<strong class="text-white font-mono" id="hudEfficiency">97.4% Output</strong>
+</div>
+</div>
+<!-- Laser guide legend badge -->
+<div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-lime-accent/30 text-[10px] font-mono text-white/80 self-end">
+<span class="w-3 h-0.5 bg-lime-accent inline-block"></span>
+<span>Parapet Line (HOA Limit)</span>
+</div>
+</div>
+</div>
+<!-- Interactive UI Controls Bar (Below 3D Canvas) -->
+<div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-6 backdrop-blur-md relative z-10">
+<!-- Slider Column (6 cols) -->
+<div class="lg:col-span-6 space-y-2">
+<div class="flex items-center justify-between text-xs font-bold">
+<span class="text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-lime-accent text-sm">tune</span>
+            Solar Panel Tilt Angle
+          </span>
+<span class="font-mono text-lime-accent bg-lime-accent/10 px-2.5 py-0.5 rounded border border-lime-accent/20" id="sliderAngleDisplay">10° (Helio Low-Profile Ballast)</span>
+</div>
+<input class="w-full h-2.5 bg-white/15 rounded-lg appearance-none cursor-pointer accent-[#C9FF3D]" id="simTiltSlider" max="35" min="0" step="1" type="range" value="10"/>
+<div class="flex justify-between text-[10px] font-mono text-white/40">
+<span>0° (Flush Mat)</span>
+<span class="text-lime-accent font-bold">10° (Helio Ideal)</span>
+<span>18° (Moderate)</span>
+<span>35° (High Utility Tilt)</span>
+</div>
+</div>
+<!-- Quick Preset Buttons (6 cols) -->
+<div class="lg:col-span-6 flex flex-wrap sm:flex-nowrap gap-2 items-center justify-end">
+<button class="sim-preset-btn active flex-1 sm:flex-initial px-3.5 py-2.5 rounded-2xl text-xs font-bold transition bg-lime-accent text-ink border border-lime-accent shadow-sm flex items-center justify-center gap-1.5" data-deg="10" type="button">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>Helio 10° Ballast</span>
+</button>
+<button class="sim-preset-btn flex-1 sm:flex-initial px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition bg-white/10 text-white/80 hover:bg-white/20 border border-white/10 flex items-center justify-center gap-1.5" data-deg="18" type="button">
+<span>18° Moderate</span>
+</button>
+<button class="sim-preset-btn flex-1 sm:flex-initial px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition bg-white/10 text-white/80 hover:bg-white/20 border border-white/10 flex items-center justify-center gap-1.5" data-deg="30" type="button">
+<span class="material-symbols-outlined text-xs text-amber-400">warning</span>
+<span>30° Commercial Rack</span>
+</button>
+</div>
+</div>
+<!-- Comparison Metric Footer -->
+<div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-lime-accent/15 text-lime-accent flex items-center justify-center font-bold text-sm shrink-0"><span class="material-symbols-outlined text-base">check</span></div>
+<div>
+<div class="font-bold text-white">Parapet Concealment</div>
+<div class="text-[11px] text-white/60">Concealed up to 12° from 15m villa frontage</div>
+</div>
+</div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-lime-accent/15 text-lime-accent flex items-center justify-center font-bold text-sm shrink-0"><span class="material-symbols-outlined text-base">bolt</span></div>
+<div>
+<div class="font-bold text-white">Shams Self-Cleaning Angle</div>
+<div class="text-[11px] text-white/60">10° shed morning dew &amp; dust run-off effectively</div>
+</div>
+</div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-lime-accent/15 text-lime-accent flex items-center justify-center font-bold text-sm shrink-0"><span class="material-symbols-outlined text-base">shield</span></div>
+<div>
+<div class="font-bold text-white">HOA First-Pass Pass</div>
+<div class="text-[11px] text-white/60">Strict master-community parapet rules</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. SIGNATURE: "SIZE YOUR SYSTEM IN 30 SECONDS" CALCULATOR -->
+<section class="px-4 sm:px-8 max-w-7xl mx-auto w-full" id="calculator">
+<div class="bg-bgBackdrop rounded-4xl p-6 sm:p-10 md:p-12 border border-black/10">
+<div class="max-w-2xl mb-10">
+<span class="inline-flex items-center gap-1.5 text-lime-dark text-xs font-bold uppercase tracking-wider mb-3">
+              Interactive Sizing
+            </span>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tighter text-ink leading-tight">
+              Size your system in <span class="font-serif italic font-normal text-muted">30 seconds</span>
+</h2>
+<p class="text-muted text-sm sm:text-base mt-2">
+              Calculated using actual DEWA residential tiered tariff slabs and Dubai average solar irradiance. <span class="text-xs text-ink/60 block mt-1">Illustrative model for demonstration.</span>
+</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Controls Column (7 cols) -->
+<div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-black/10 shadow-sm space-y-8">
+<!-- 1. Monthly Bill Slider -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<label class="font-bold text-sm sm:text-base text-ink" data-i18n="calc_bill_label" for="billSlider">
+                    Monthly Electricity Bill (Summer Peak)
+                  </label>
+<div class="flex items-baseline gap-1 bg-lime-soft border border-lime-dark/30 px-3.5 py-1.5 rounded-full font-mono">
+<span class="text-xs font-bold text-ink">AED</span>
+<span class="text-xl font-extrabold text-ink" id="billVal">4,500</span>
+<span class="text-xs text-muted">/mo</span>
+</div>
+</div>
+<input class="w-full h-2.5 bg-gray-200 rounded-lg appearance-none cursor-pointer" id="billSlider" max="15000" min="1000" step="250" type="range" value="4500"/>
+<div class="flex justify-between text-[11px] text-muted font-mono mt-2">
+<span>AED 1,000</span>
+<span>AED 4,500 (Default)</span>
+<span>AED 10,000</span>
+<span>AED 15,000+</span>
+</div>
+</div>
+<!-- 2. Villa Size Radio Cards -->
+<div>
+<label class="block font-bold text-sm sm:text-base text-ink mb-3" data-i18n="calc_villa_label">
+                  Villa Scale &amp; Rooftop Footprint
+                </label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="villaOptions">
+<button class="villa-btn p-3 rounded-2xl border border-black/10 text-start hover:border-black transition flex flex-col justify-between" data-val="14" type="button">
+<span class="text-xs font-bold text-ink">3–4 Bed</span>
+<span class="text-[11px] text-muted">~350 m²</span>
+<span class="text-[10px] text-lime-dark font-mono font-bold mt-2">Max 14 kWp</span>
+</button>
+<button class="villa-btn active bg-lime-soft border-2 border-ink p-3 rounded-2xl text-start transition flex flex-col justify-between shadow-sm" data-val="28" type="button">
+<span class="text-xs font-bold text-ink">5–6 Bed</span>
+<span class="text-[11px] text-muted">~650 m²</span>
+<span class="text-[10px] text-ink font-mono font-bold mt-2">Max 28 kWp</span>
+</button>
+<button class="villa-btn p-3 rounded-2xl border border-black/10 text-start hover:border-black transition flex flex-col justify-between" data-val="55" type="button">
+<span class="text-xs font-bold text-ink">Mansion</span>
+<span class="text-[11px] text-muted">~1,100 m²</span>
+<span class="text-[10px] text-lime-dark font-mono font-bold mt-2">Max 55 kWp</span>
+</button>
+<button class="villa-btn p-3 rounded-2xl border border-black/10 text-start hover:border-black transition flex flex-col justify-between" data-val="100" type="button">
+<span class="text-xs font-bold text-ink">Estate</span>
+<span class="text-[11px] text-muted">1,500+ m²</span>
+<span class="text-[10px] text-lime-dark font-mono font-bold mt-2">Max 100 kWp</span>
+</button>
+</div>
+</div>
+<!-- 3. Roof Archetype -->
+<div>
+<label class="block font-bold text-sm sm:text-base text-ink mb-3" data-i18n="calc_roof_label">
+                  Rooftop Archetype
+                </label>
+<div class="grid grid-cols-3 gap-2.5" id="roofOptions">
+<button class="roof-btn active bg-ink text-white p-3 rounded-2xl text-start transition flex items-center gap-2" data-mult="1.0" type="button">
+<span class="material-symbols-outlined text-lime-accent text-lg">roofing</span>
+<div>
+<div class="text-xs font-bold">Flat Concrete</div>
+<div class="text-[10px] text-white/60">10° Ballast</div>
+</div>
+</button>
+<button class="roof-btn bg-white border border-black/10 text-ink p-3 rounded-2xl text-start transition flex items-center gap-2 hover:border-black" data-mult="0.95" type="button">
+<span class="material-symbols-outlined text-muted text-lg">villa</span>
+<div>
+<div class="text-xs font-bold">Tiled Pitched</div>
+<div class="text-[10px] text-muted">Clamp Mount</div>
+</div>
+</button>
+<button class="roof-btn bg-white border border-black/10 text-ink p-3 rounded-2xl text-start transition flex items-center gap-2 hover:border-black" data-mult="1.08" type="button">
+<span class="material-symbols-outlined text-muted text-lg">garage</span>
+<div>
+<div class="text-xs font-bold">Carport Pergola</div>
+<div class="text-[10px] text-muted">Bifacial Glass</div>
+</div>
+</button>
+</div>
+</div>
+<!-- Interactive Breakeven Cumulative Graph (with Negative Dips) -->
+<div class="pt-4 border-t border-black/5">
+<div class="flex items-center justify-between text-xs mb-2">
+<span class="font-bold text-ink" data-i18n="calc_chart_title">10-Year Cumulative Cashflow (AED)</span>
+<span class="font-mono text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    Breakeven: <strong id="breakevenBadge">~6.2 Years</strong>
+</span>
+</div>
+<!-- Custom SVG Graph plotting negative capital cost crossing into positive savings -->
+<div class="w-full h-44 bg-[#F9F9F9] rounded-2xl p-2 border border-black/5 relative flex items-center">
+<svg class="w-full h-full overflow-visible" id="cashflowSvg" viewbox="0 0 500 150">
+<!-- Zero Axis Line -->
+<line stroke="#D1D5DB" stroke-dasharray="4 3" stroke-width="1.5" x1="30" x2="480" y1="75" y2="75"></line>
+<text fill="#9CA3AF" font-family="monospace" font-size="9" x="5" y="78">AED 0</text>
+<!-- Negative Zone Indicator -->
+<rect fill="#FEE2E2" fill-opacity="0.25" height="65" width="450" x="30" y="75"></rect>
+<!-- Positive Zone Indicator -->
+<rect fill="#DCFCE7" fill-opacity="0.25" height="65" width="450" x="30" y="10"></rect>
+<!-- Dynamic Path -->
+<path class="chart-path" d="M 30,135 Q 169.5,125 309,75 T 480,25" fill="none" id="curveLine" stroke="#0B0B0B" stroke-linecap="round" stroke-width="3"></path>
+<!-- Zero Crossing Marker -->
+<circle cx="309" cy="75" fill="#C9FF3D" id="zeroDot" r="5" stroke="#0B0B0B" stroke-width="2"></circle>
+<text fill="#0B0B0B" font-family="sans-serif" font-size="10" font-weight="bold" id="zeroText" x="274" y="68">Yr 6.2 Breakeven</text>
+</svg>
+</div>
+<div class="flex justify-between text-[10px] text-muted font-mono mt-1 px-1">
+<span>Year 0 (System Cost)</span>
+<span>Year 3</span>
+<span>Year 6 (Breakeven)</span>
+<span>Year 10 (Net Positive)</span>
+</div>
+</div>
+</div>
+<!-- Output Metric Card (5 cols) -->
+<div class="lg:col-span-5 bg-ink text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+<div>
+<span class="text-xs uppercase font-mono tracking-widest text-lime-accent" data-i18n="out_net_label">
+                  25-Year Net Villa Savings
+                </span>
+<div class="text-4xl sm:text-5xl font-extrabold tracking-tight mt-1 text-white font-sans">
+                  AED <span class="text-lime-accent" id="outNetSavings">277,495</span>
+</div>
+<p class="text-xs text-white/60 mt-1" data-i18n="out_net_sub">
+                  Net of equipment, 12-yr inverter replacement, and 0.5%/yr degradation.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-2">
+<div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+<div class="text-xs text-white/60" data-i18n="out_yr1_label">Year-1 Savings</div>
+<div class="text-xl sm:text-2xl font-bold text-white mt-1">AED <span id="outYr1">16,234</span></div>
+<div class="text-[10px] text-lime-accent mt-0.5" id="outOffset">~70% Bill Offset</div>
+</div>
+<div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+<div class="text-xs text-white/60" data-i18n="out_payback_label">Payback Period</div>
+<div class="text-xl sm:text-2xl font-bold text-white mt-1"><span id="outPayback">6.2</span> Yrs</div>
+<div class="text-[10px] text-emerald-400 mt-0.5">Then pure free power</div>
+</div>
+</div>
+<!-- System Specifications Block -->
+<div class="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2.5 text-xs text-white/80">
+<div class="flex justify-between">
+<span>Recommended System:</span>
+<strong class="text-white font-mono" id="outKw">28 kWp</strong>
+</div>
+<div class="flex justify-between">
+<span>TOPCon Bifacial Modules:</span>
+<strong class="text-white font-mono" id="outPanels">56 Modules</strong>
+</div>
+<div class="flex justify-between">
+<span>DEWA Net-Metering:</span>
+<strong class="text-lime-accent font-semibold">100% Eligible</strong>
+</div>
+<div class="flex justify-between">
+<span>Mounting Standard:</span>
+<strong class="text-white">Ballast 10° Zero-Drill</strong>
+</div>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-2 bg-lime-accent hover:bg-lime-hover text-ink font-bold text-sm py-4 rounded-full transition shadow-md active:scale-95" href="#survey-form">
+<span data-i18n="calc_cta">Lock in Roof Shading Study</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+<p class="text-[11px] text-white/40 text-center">
+                *Modelled for villa residential tariffs (0.23–0.38 AED/kWh). Free drone study confirms exact capacity.
+              </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. HEAT PERFORMANCE INTERACTIVE COMPARISON (25–55°C) -->
+<section class="px-4 sm:px-8 max-w-7xl mx-auto w-full">
+<div class="border border-black/10 rounded-4xl p-6 sm:p-10 bg-white shadow-sm">
+<div class="max-w-2xl mb-8">
+<span class="text-xs font-mono text-muted">Gulf Climate Resilience</span>
+<h2 class="text-3xl sm:text-4xl font-bold tracking-tighter text-ink mt-1">
+              At 55°C, not all panels perform the <span class="font-serif italic font-normal text-muted">same</span>
+</h2>
+<p class="text-muted text-sm sm:text-base mt-2">
+              Dubai summer roof temperatures frequently exceed 60°C. Standard PERC panels degrade quickly in extreme heat. Helio specifies industrial TOPCon cells with an ultra-low temperature loss coefficient.
+            </p>
+</div>
+<!-- Interactive Ambient Temperature Slider -->
+<div class="bg-[#F8F9FA] rounded-3xl p-6 border border-black/5 space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<span class="text-xs font-bold text-muted uppercase">Ambient Roof Temperature:</span>
+<div class="text-2xl font-extrabold text-ink font-mono flex items-center gap-2 mt-0.5">
+<span id="tempDisplay">45°C</span>
+<span class="text-xs font-normal text-muted" id="tempTag">(Typical July afternoon)</span>
+</div>
+</div>
+<div class="text-xs text-muted">Drag to compare real-world efficiency drop</div>
+</div>
+<input class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer" id="tempSlider" max="55" min="25" step="1" type="range" value="45"/>
+<div class="flex justify-between text-xs text-muted font-mono">
+<span>25°C (STC Lab Standard)</span>
+<span>38°C (Spring)</span>
+<span>45°C (Summer)</span>
+<span class="text-red-600 font-bold">55°C (Extreme Roof Peak)</span>
+</div>
+<!-- Two Animated Performance Bars -->
+<div class="space-y-4 pt-2">
+<!-- Helio TOPCon Bar -->
+<div>
+<div class="flex justify-between text-xs font-bold mb-1.5">
+<span class="flex items-center gap-1.5 text-ink">
+<span class="w-2.5 h-2.5 rounded-full bg-lime-dark"></span>
+                    Helio N-Type TOPCon Panels (-0.30%/°C)
+                  </span>
+<span class="font-mono text-sm text-ink" id="topconPct">94% Output</span>
+</div>
+<div class="w-full h-6 bg-gray-200 rounded-full overflow-hidden p-0.5">
+<div class="h-full bg-lime-accent rounded-full transition duration-300" id="topconBar" style="width: 94%;"></div>
+</div>
+</div>
+<!-- Standard PERC Bar -->
+<div>
+<div class="flex justify-between text-xs font-bold mb-1.5 text-muted">
+<span class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
+                    Standard Commercial PERC Panels (-0.40%/°C)
+                  </span>
+<span class="font-mono text-sm" id="percPct">88% Output</span>
+</div>
+<div class="w-full h-6 bg-gray-200 rounded-full overflow-hidden p-0.5">
+<div class="h-full bg-gray-400 rounded-full transition duration-300" id="percBar" style="width: 88%;"></div>
+</div>
+</div>
+</div>
+<div class="text-xs text-muted border-t border-black/5 pt-3 flex items-center justify-between">
+<span>At 55°C peak heat, Helio delivers up to <strong>9% more daily kilowatt-hours</strong> when your air conditioners work hardest.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. LIME PROCESS BAND: "FROM SURVEY TO POWER-ON IN 4 STEPS" -->
+<section class="px-3 sm:px-6 md:px-8" id="steps">
+<div class="bg-lime-accent rounded-4xl p-6 sm:p-10 md:p-14 border border-black/10 text-ink shadow-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<span class="text-xs font-mono font-bold text-ink/70">Turnkey Execution</span>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tighter text-ink mt-1">
+                From survey to power-on in <span class="font-serif italic font-normal">4 simple steps</span>
+</h2>
+</div>
+<p class="text-sm sm:text-base text-ink/80 max-w-md font-medium">
+              We manage Dubai Municipality, Civil Defense, master developer NOC approvals, and DEWA net-metering end to end.
+            </p>
+</div>
+<!-- Staggered 4 Cards Grid (Cards 2 & 4 sit lower; Card 2 is darker lime) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+<!-- Step 1 (White Card) -->
+<div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-black/5 flex flex-col justify-between min-h-[290px] relative transition-transform hover:-translate-y-1">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-5xl font-extrabold tracking-tighter text-gray-200 font-sans">01</span>
+<span class="px-2.5 py-1 rounded-full bg-gray-100 text-ink text-xs font-mono font-bold">1–2 Days</span>
+</div>
+<h3 class="text-xl font-bold tracking-tight text-ink mt-6">Drone Roof Survey</h3>
+<p class="text-xs text-muted mt-2 leading-relaxed">
+                  High-res 3D LiDAR drone flight maps parapet shadows, air conditioning units, and roof azimuth without stepping on your tiles.
+                </p>
+</div>
+<div class="text-[11px] font-bold text-ink/80 pt-4 border-t border-black/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-lime-dark">check_circle</span> Zero site disturbance
+              </div>
+</div>
+<!-- Step 2 (Sits lower + filled Darker Lime #AEEB1B) -->
+<div class="bg-lime-dark rounded-3xl p-6 sm:p-7 shadow-sm border border-black/10 flex flex-col justify-between min-h-[290px] relative transition-transform hover:-translate-y-1 lg:translate-y-8">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-5xl font-extrabold tracking-tighter text-black/20 font-sans">02</span>
+<span class="px-2.5 py-1 rounded-full bg-white/70 text-ink text-xs font-mono font-bold">3–5 Days</span>
+</div>
+<h3 class="text-xl font-bold tracking-tight text-ink mt-6">Engineering &amp; NOCs</h3>
+<p class="text-xs text-ink/80 mt-2 leading-relaxed">
+                  Bespoke architectural layout generated and submitted to your developer design review committee (master-developer committees) &amp; DEWA.
+                </p>
+</div>
+<div class="text-[11px] font-bold text-ink pt-4 border-t border-black/10 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">verified</span> Approval-ready drawings
+              </div>
+</div>
+<!-- Step 3 (White Card) -->
+<div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-black/5 flex flex-col justify-between min-h-[290px] relative transition-transform hover:-translate-y-1">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-5xl font-extrabold tracking-tighter text-gray-200 font-sans">03</span>
+<span class="px-2.5 py-1 rounded-full bg-gray-100 text-ink text-xs font-mono font-bold">1–2 Days</span>
+</div>
+<h3 class="text-xl font-bold tracking-tight text-ink mt-6">Clean Installation</h3>
+<p class="text-xs text-muted mt-2 leading-relaxed">
+                  Non-penetrative ballasts laid on EPDM pads. All cables concealed in color-matched aluminum architectural conduits.
+                </p>
+</div>
+<div class="text-[11px] font-bold text-ink/80 pt-4 border-t border-black/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-lime-dark">check_circle</span> No noisy drilling into slab
+              </div>
+</div>
+<!-- Step 4 (Sits lower + White Card) -->
+<div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-black/5 flex flex-col justify-between min-h-[290px] relative transition-transform hover:-translate-y-1 lg:translate-y-8">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-5xl font-extrabold tracking-tighter text-gray-200 font-sans">04</span>
+<span class="px-2.5 py-1 rounded-full bg-gray-100 text-ink text-xs font-mono font-bold">2–3 Weeks</span>
+</div>
+<h3 class="text-xl font-bold tracking-tight text-ink mt-6">DEWA Activation</h3>
+<p class="text-xs text-muted mt-2 leading-relaxed">
+                  DEWA inspection, bidirectional meter installation, and mobile phone monitoring app commissioning. Your meter spins backwards.
+                </p>
+</div>
+<div class="text-[11px] font-bold text-ink/80 pt-4 border-t border-black/5 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-lime-dark">check_circle</span> Live app tracking enabled
+              </div>
+</div>
+</div>
+<div class="h-6 lg:h-12"></div>
+</div>
+</section>
+<!-- 7. SERVICES CAROUSEL (VILLA, ESTATE, CARPORT) -->
+<section class="px-4 sm:px-8 max-w-7xl mx-auto w-full pt-8" id="services">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+<div>
+<span class="text-xs font-mono text-muted">Architectural Packages</span>
+<h2 class="text-3xl sm:text-4xl font-bold tracking-tighter text-ink mt-1">
+              Engineered for every villa <span class="font-serif italic font-normal text-muted">scale</span>
+</h2>
+</div>
+<!-- Prev / Next Controls -->
+<div class="flex items-center gap-2">
+<button aria-label="Previous service" class="w-10 h-10 rounded-full border border-black/15 bg-white hover:bg-gray-100 flex items-center justify-center transition-colors shadow-xs active:scale-90" id="prevService">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+</button>
+<button aria-label="Next service" class="w-10 h-10 rounded-full border border-black/15 bg-white hover:bg-gray-100 flex items-center justify-center transition-colors shadow-xs active:scale-90" id="nextService">
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Carousel Cards Container -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="servicesGrid">
+<!-- Service 1: Residential Villa -->
+<div class="service-card rounded-4xl bg-[#FBFBFB] border border-black/10 overflow-hidden flex flex-col p-4 sm:p-5 shadow-sm">
+<div class="w-full h-52 rounded-3xl overflow-hidden relative mb-4">
+<img loading="lazy" decoding="async" alt="Residential Villa Solar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfwxsaYfxUCG0iLONhiR3Ic4iLDHmOWFhr7vsUUXbJpjdyoZ9oMWeYp7VnrNtLkBfGxgzjGiX9f69f9nZ4-_0V343mC68MRsdt9JrX99qTfCmjM1jI9dWeLxaBgXV-cYBaTySsg4jJaBreO88TJQdkDIeBwdNScEFG1EA32xMv8w8GptoY3rFKJkrOu4Ga9o5Fl9YipiYmlwfZ0LThgcdySXH-zhl_-yxHznJa9co"/>
+<span class="absolute top-3 start-3 bg-white/90 backdrop-blur-md text-ink text-[11px] font-bold px-3 py-1 rounded-full">
+                Most Popular
+              </span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-lime-dark text-xl">home</span>
+<h3 class="text-xl font-bold text-ink">Residential Villa</h3>
+</div>
+<!-- Lime Price Badge -->
+<div class="bg-lime-accent rounded-2xl p-4 mb-4">
+<span class="text-[11px] text-ink/70 font-bold uppercase tracking-wider block">Starting at</span>
+<div class="text-2xl font-extrabold text-ink font-sans">AED 48,000</div>
+<span class="text-[10px] text-ink/70 font-mono">14–28 kWp Capacity</span>
+</div>
+<!-- Features Panel -->
+<div class="bg-white rounded-2xl p-4 border border-black/5 text-xs text-muted space-y-2 flex-1">
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Flat-roof 10° flush ballast
+              </div>
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Zero roof penetrations
+              </div>
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Full master-developer NOC handling
+              </div>
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> 25-year manufacturer warranty
+              </div>
+</div>
+</div>
+<!-- Service 2: Signature Estate & Mansion -->
+<div class="service-card rounded-4xl bg-[#FBFBFB] border-2 border-ink overflow-hidden flex flex-col p-4 sm:p-5 shadow-md">
+<div class="w-full h-52 rounded-3xl overflow-hidden relative mb-4">
+<img loading="lazy" decoding="async" alt="Mansion Solar Dubai" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMClWfJ745xZHFTijGnVnUIPh4dCUAMLVi1js_NPaWm09xp9Mf_85E2cpAxOgJldb1MrdIjSmS-pzI05odDJ51kydvZV4rWf5kbLe--c1hKvS5EVLbN5f1xLO7D_V0JACnt5HBtYaBqj1qKoq8jw1tIOJO5EcaFrn0uz1cQjsnBxAzWX2p-CMi673WA14KLa-4f2Rfu2AD2V_7YHRTkkX_hajGL0CIpcdqjK6IEO8"/>
+<span class="absolute top-3 start-3 bg-ink text-lime-accent text-[11px] font-bold px-3 py-1 rounded-full">
+                Signature Mansions
+              </span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-lime-dark text-xl">domain</span>
+<h3 class="text-xl font-bold text-ink">Signature Mansion</h3>
+</div>
+<!-- Lime Price Badge -->
+<div class="bg-lime-accent rounded-2xl p-4 mb-4">
+<span class="text-[11px] text-ink/70 font-bold uppercase tracking-wider block">Starting at</span>
+<div class="text-2xl font-extrabold text-ink font-sans">AED 115,000</div>
+<span class="text-[10px] text-ink/70 font-mono">40–90 kWp Capacity</span>
+</div>
+<!-- Features Panel -->
+<div class="bg-white rounded-2xl p-4 border border-black/5 text-xs text-muted space-y-2 flex-1">
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Multi-zone inverter balancing
+              </div>
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Parapet shade avoidance 3D modeling
+              </div>
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Smart generator &amp; battery readiness
+              </div>
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Priority DEWA fast-track inspection
+              </div>
+</div>
+</div>
+<!-- Service 3: Solar Pergola & Carport -->
+<div class="service-card rounded-4xl bg-[#FBFBFB] border border-black/10 overflow-hidden flex flex-col p-4 sm:p-5 shadow-sm">
+<div class="w-full h-52 rounded-3xl overflow-hidden relative mb-4">
+<img loading="lazy" decoding="async" alt="Solar Carport Pergola" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcCKsuRKBMVvW2nEdH4gycjUCyzuHoPVbrSJ4kAkA5Tk5zMniSQVssooMUqx7dD4jTpoXU0T66SWTQwfJECyWWP0pknIWbJ32sp5gSC00MKSruwVJYgdOoBpnLSy36owg5lM7_TKHNGucXX8y57N9mXNdxhhFD95c9dvt_oxv7uuo8VXlmnhBqnGuF1l_OEJQ_M8NlQc733gZrhg6Igf7g28LAQdKkMOeMhl7-EBc"/>
+<span class="absolute top-3 start-3 bg-white/90 backdrop-blur-md text-ink text-[11px] font-bold px-3 py-1 rounded-full">
+                Architectural Shade
+              </span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-lime-dark text-xl">garage</span>
+<h3 class="text-xl font-bold text-ink">Bifacial Carport</h3>
+</div>
+<!-- Lime Price Badge -->
+<div class="bg-lime-accent rounded-2xl p-4 mb-4">
+<span class="text-[11px] text-ink/70 font-bold uppercase tracking-wider block">Starting at</span>
+<div class="text-2xl font-extrabold text-ink font-sans">AED 74,000</div>
+<span class="text-[10px] text-ink/70 font-mono">Bifacial Glass Structure</span>
+</div>
+<!-- Features Panel -->
+<div class="bg-white rounded-2xl p-4 border border-black/5 text-xs text-muted space-y-2 flex-1">
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Transparent glass-on-glass panels
+              </div>
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> EV fast charger integrated conduit
+              </div>
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Powder-coated matte finish steel
+              </div>
+<div class="flex items-center gap-2 text-ink font-medium">
+<span class="material-symbols-outlined text-sm text-lime-dark">check</span> Shields supercars from UAE UV rays
+              </div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. SAMPLE FEEDBACK (3-COLUMN ROW, CLEARLY LABELLED AS DEMO) -->
+<section class="px-4 sm:px-8 max-w-7xl mx-auto w-full">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
+<div>
+<span class="text-xs font-mono text-muted">Owner Experience</span>
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tighter text-ink mt-0.5">
+              Sample Feedback From Villa <span class="font-serif italic font-normal text-muted">Owners</span>
+</h2>
+</div>
+<span class="text-xs text-muted font-mono bg-gray-100 px-3 py-1 rounded-full border border-black/5">
+            Illustrative sample · Not real customers
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-[#FAFAFA] rounded-3xl p-6 border border-black/5 flex flex-col justify-between space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-lime-accent text-ink font-bold flex items-center justify-center text-sm border border-black/10">
+                SJ
+              </div>
+<div>
+<div class="text-sm font-bold text-ink">Sarah Johnson</div>
+<div class="text-xs text-muted">Dubai Hills Estate Owner</div>
+</div>
+</div>
+<p class="text-xs sm:text-sm text-ink/80 leading-relaxed">
+              "Our July AC bill dropped by AED 3,200 immediately. Most importantly, our community committee approved the application on first review because nothing stuck above the parapet."
+            </p>
+<div class="text-[11px] text-muted font-mono pt-2 border-t border-black/5">
+              System: 24 kWp · Flat Ballast
+            </div>
+</div>
+<div class="bg-[#FAFAFA] rounded-3xl p-6 border border-black/5 flex flex-col justify-between space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-lime-accent text-ink font-bold flex items-center justify-center text-sm border border-black/10">
+                TA
+              </div>
+<div>
+<div class="text-sm font-bold text-ink">Tariq Al-Mansouri</div>
+<div class="text-xs text-muted">Jumeirah Islands Villa Owner</div>
+</div>
+</div>
+<p class="text-xs sm:text-sm text-ink/80 leading-relaxed">
+              "I refused solar for 4 years because I hated ugly silver rails. Helio showed me a drone 3D render with black panels completely flush. In three weeks DEWA was net-metering."
+            </p>
+<div class="text-[11px] text-muted font-mono pt-2 border-t border-black/5">
+              System: 32 kWp · TOPCon Black
+            </div>
+</div>
+<div class="bg-[#FAFAFA] rounded-3xl p-6 border border-black/5 flex flex-col justify-between space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-lime-accent text-ink font-bold flex items-center justify-center text-sm border border-black/10">
+                MC
+              </div>
+<div>
+<div class="text-sm font-bold text-ink">Marcus Chen</div>
+<div class="text-xs text-muted">Palm Jumeirah Frond Villa</div>
+</div>
+</div>
+<p class="text-xs sm:text-sm text-ink/80 leading-relaxed">
+              "The zero-penetration guarantee was vital for our waterproofing warranty with our developer. The installation was silent, fast, and the mobile monitoring app is surprisingly addictive."
+            </p>
+<div class="text-[11px] text-muted font-mono pt-2 border-t border-black/5">
+              System: 45 kWp · Bifacial Carport
+            </div>
+</div>
+</div>
+</section>
+<!-- 9. "BUILT AROUND YOUR ROOF" SPLIT STATS SECTION -->
+<section class="px-4 sm:px-8 max-w-7xl mx-auto w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-4xl p-6 sm:p-10 border border-black/10">
+<!-- Image Left (5 cols) -->
+<div class="lg:col-span-5 rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-square bg-gray-100 shadow-md relative">
+<img loading="lazy" decoding="async" alt="Villa solar installation precision" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_UtUijZ85Q07yO-vjzKyJ4qKScZ4rsM6NoQfkfsa8wG55EJVd7qZ6ERRNhxHAYAFbSY1H9lkpiDDXJATzX_kq7fv8Nx9AVA6f7kYfErRnEJRwbs4WKIgWase0Gd799XyN6IGoeAMSOYxCV2GqQFWpPU-xDOslEHwYUWbuDpwY0KGvu21OUuKz_qh_z7mMbYppbUGM3Nkv0eLjr4Nbq8B6XmmJ71x2Iy_nFmoNCfs"/>
+<div class="absolute bottom-4 start-4 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-ink flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lime-dark text-sm">verified</span>
+              15+ Years UAE Solar Engineering
+            </div>
+</div>
+<!-- Headline & Stats List Right (7 cols) -->
+<div class="lg:col-span-7 space-y-6">
+<div>
+<span class="text-xs font-mono text-muted">Architectural Standard</span>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-ink mt-1 leading-tight">
+                15+ Years of UAE Solar <span class="font-serif italic font-normal text-muted">Excellence</span>
+</h2>
+<p class="text-muted text-sm sm:text-base mt-2">
+                Conceived specifically for the unique architectural mandates and harsh desert climates of the Arabian Gulf.
+              </p>
+</div>
+<!-- Stats List with thin rules -->
+<div class="divide-y divide-black/10 text-ink">
+<div class="py-3.5 flex items-center justify-between">
+<span class="text-sm font-semibold text-muted">Active In Dubai</span>
+<span class="text-xl font-extrabold font-mono text-ink">15+ Years (Concept)</span>
+</div>
+<div class="py-3.5 flex items-center justify-between">
+<span class="text-sm font-semibold text-muted">Certified Engineers &amp; Surveyors</span>
+<span class="text-xl font-extrabold font-mono text-ink">60+ Specialists</span>
+</div>
+<div class="py-3.5 flex items-center justify-between">
+<span class="text-sm font-semibold text-muted">Modeled Villa Installations</span>
+<span class="text-xl font-extrabold font-mono text-ink">1,400+ Homes</span>
+</div>
+<div class="py-3.5 flex items-center justify-between">
+<span class="text-sm font-semibold text-muted">First-Pass Community Approval</span>
+<span class="text-xl font-extrabold font-mono text-lime-dark">99.4% Success</span>
+</div>
+</div>
+<div class="text-[11px] text-muted font-mono">
+              *Illustrative metrics shown for concept demonstration purposes.
+            </div>
+</div>
+</div>
+</section>
+<!-- 10. CTA OVER PHOTO WITH FROSTED GLASS & TILTED CARD -->
+<section class="px-3 sm:px-6 md:px-8" id="survey-form">
+<div class="relative rounded-4xl overflow-hidden min-h-[500px] flex items-center bg-[#16210a] p-6 sm:p-10 md:p-14 border border-black/10 shadow-2xl">
+<!-- Background Image (Dubai Villa Dusk) -->
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCEdd1nnJsaoKsdYKKhI6JoIglXGPk_KgeZUlZhDGS690EdvjAuwoAO4a_1L4XM5c0zDezjp7Ud7fteA9SOeoIMtH6z2HZYDAdnzlkw3VNkn5UBCs0BjwnMo0pggiIiF95UYt6aTiszAo9bHAS9U5hr0OiUGapYGWRSOWEdCIqTesQTdktd-B4eSFVvaqNu8_XknAyN4t1FPf5iunGrZhXsgcOkIBWrKbxomNeld2U'); filter: brightness(0.45) saturate(1.2);"></div>
+<div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left Frosted Glass Panel (7 cols) -->
+<div class="lg:col-span-7 bg-white/10 backdrop-blur-2xl border border-white/20 p-6 sm:p-10 rounded-3xl text-white space-y-6">
+<span class="inline-flex items-center gap-1.5 text-lime-accent text-xs font-bold">
+                Complimentary Study
+              </span>
+<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
+                Ready to see what your villa <span class="font-serif italic font-normal text-lime-accent">saves?</span>
+</h2>
+<p class="text-sm sm:text-base text-white/80 max-w-lg leading-relaxed">
+                Book a free, zero-obligation drone shading survey. We will generate a 3D architectural model of your exact roof and calculate your 25-year net DEWA payback.
+              </p>
+<!-- Quick Intake Form Mockup -->
+<div class="space-y-3 pt-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<input class="w-full px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-white/50 text-xs focus:outline-none focus:border-lime-accent" placeholder="Your Name" aria-label="Your Name" data-ph="Your Name" type="text" autocomplete="name"/>
+<input class="w-full px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-white/50 text-xs focus:outline-none focus:border-lime-accent" placeholder="Mobile / WhatsApp" aria-label="Mobile / WhatsApp" data-ph="Mobile / WhatsApp" type="tel" autocomplete="tel" inputmode="tel"/>
+</div>
+<input class="w-full px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-white/50 text-xs focus:outline-none focus:border-lime-accent" placeholder="Villa Community (e.g. Dubai Hills, Emirates Hills)" aria-label="Villa Community (e.g. Dubai Hills, Emirates Hills)" data-ph="Villa Community (e.g. Dubai Hills, Emirates Hills)" type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<button class="inline-flex items-center gap-2 bg-lime-accent hover:bg-lime-hover text-ink font-bold text-sm px-6 py-3.5 rounded-full transition shadow-lg active:scale-95" type="button">
+<span>Book Free Drone Survey</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+<a class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full transition" href="tel:+97140000000">
+<span class="material-symbols-outlined text-sm">call</span>
+<span>Direct Advisor Hotline</span>
+</a>
+</div>
+</div>
+<!-- Right Tilted White Card (5 cols) -->
+<div class="lg:col-span-5 flex justify-center">
+<div class="w-full max-w-sm bg-white rounded-3xl p-6 sm:p-7 text-ink shadow-2xl border border-black/10 rotate-2 hover:rotate-0 transition-transform duration-300">
+<div class="flex items-center justify-between mb-4">
+<div class="w-8 h-8 rounded-full bg-lime-soft flex items-center justify-center text-lime-dark font-bold"><span class="material-symbols-outlined text-base">bolt</span></div>
+<span class="text-[10px] font-mono font-bold uppercase bg-gray-100 text-muted px-2.5 py-1 rounded-full">
+                    Sample Dossier
+                  </span>
+</div>
+<h3 class="text-lg font-bold text-ink">Villa Shading Dossier</h3>
+<p class="text-xs text-muted mt-1">Included in your complimentary survey:</p>
+<ul class="text-xs text-ink/80 space-y-2 mt-4">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-lime-dark">check_circle</span> 3D LIDAR Shadow Modeling
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-lime-dark">check_circle</span> Parapet Line Sightline Check
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-lime-dark">check_circle</span> Hourly Generation Curve in July
+                  </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-lime-dark">check_circle</span> DEWA Shams Metering Forecast
+                  </li>
+</ul>
+<div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between">
+<span class="text-xs font-bold text-ink">Cost: AED 0</span>
+<span class="text-[11px] text-muted">Delivery: 48 Hours</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 11. FOOTER -->
+<footer class="bg-white border-t border-black/10 pt-16 pb-8 px-6 sm:px-10 text-ink">
+<div class="max-w-7xl mx-auto space-y-12">
+<!-- Top Split -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Logo & Tagline (4 cols) -->
+<div class="md:col-span-4 space-y-4">
+<div class="flex items-center gap-2">
+<span class="font-extrabold tracking-tighter text-2xl text-ink font-sans">Helio<span class="text-lime-dark">.</span></span>
+</div>
+<p class="text-xs sm:text-sm text-muted max-w-sm leading-relaxed">
+              Architectural solar engineering for UAE luxury villas. Flush-mounted, heat-tolerant, and designed for 100% community compliance.
+            </p>
+<div class="text-[11px] text-muted">
+              Fictional demonstration project for design showcase.
+            </div>
+</div>
+<!-- 4 Link Columns (8 cols) -->
+<div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs">
+<div class="space-y-2.5">
+<span class="font-bold text-ink uppercase tracking-wider text-[11px]">Solutions</span>
+<ul class="space-y-2 text-muted">
+<li><a class="hover:text-ink" href="#services">Villa Systems</a></li>
+<li><a class="hover:text-ink" href="#services">Signature Estates</a></li>
+<li><a class="hover:text-ink" href="#services">Solar Pergolas</a></li>
+<li><a class="hover:text-ink" href="#services">Bespoke Ballasts</a></li>
+</ul>
+</div>
+<div class="space-y-2.5">
+<span class="font-bold text-ink uppercase tracking-wider text-[11px]">Technology</span>
+<ul class="space-y-2 text-muted">
+<li><a class="hover:text-ink" href="#simulator">3D Roof Simulator</a></li>
+<li><a class="hover:text-ink" href="#calculator">55°C Heat Curve</a></li>
+<li><a class="hover:text-ink" href="#why-helio">EPDM Non-Drill Pads</a></li>
+<li><a class="hover:text-ink" href="#why-helio">Anti-Glare Glass</a></li>
+</ul>
+</div>
+<div class="space-y-2.5">
+<span class="font-bold text-ink uppercase tracking-wider text-[11px]">Communities</span>
+<ul class="space-y-2 text-muted">
+<li><a class="hover:text-ink" href="#">Emirates Hills</a></li>
+<li><a class="hover:text-ink" href="#">Dubai Hills Estate</a></li>
+<li><a class="hover:text-ink" href="#">Palm Jumeirah</a></li>
+<li><a class="hover:text-ink" href="#">Arabian Ranches</a></li>
+</ul>
+</div>
+<div class="space-y-2.5">
+<span class="font-bold text-ink uppercase tracking-wider text-[11px]">Compliance</span>
+<ul class="space-y-2 text-muted">
+<li><a class="hover:text-ink" href="#">DEWA Shams Model</a></li>
+<li><a class="hover:text-ink" href="#">Civil Defense NOC</a></li>
+<li><a class="hover:text-ink" href="#">HOA Pre-Approval</a></li>
+<li><a class="hover:text-ink" href="#">Privacy &amp; Terms</a></li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Bottom Bar with Socials & Disclaimer -->
+<div class="pt-8 border-t border-black/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+<div>
+            © 2025 Helio Solar AE · Concept project created by <strong class="text-ink">Ghaidak Alosh</strong>
+</div>
+<!-- Social Icons & Badges -->
+<div class="flex items-center gap-4">
+<span class="hover:text-ink cursor-pointer font-bold">X (Twitter)</span>
+<span class="hover:text-ink cursor-pointer font-bold">LinkedIn</span>
+<span class="hover:text-ink cursor-pointer font-bold">Instagram</span>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<!-- Interactive Client-side Script (ROI, Heat Slider, Services, Language, 3D Simulator HUD) -->
+<script>
+    // --- 1. Arabic & RTL Toggle ---
+    const langBtn = document.getElementById('langToggle');
+    const langLabel = document.getElementById('langLabel');
+    let isArabic = false;
+
+    const translations = {
+      en: {
+        nav_why: "Why Helio",
+        nav_calc: "Savings Calculator",
+        nav_steps: "4-Step Process",
+        nav_services: "Systems",
+        nav_cta: "Get Started",
+        hero_badge: "UAE Architectural Solar · DEWA net-metering ready",
+        hero_italic: "disappear",
+        hero_sub: "Bespoke, matte-black solar arrays set flush below the parapet line. Designed to clear master-community HOAs while slashing DEWA bills by up to 80%.",
+        hero_cta: "See Your Savings",
+        hero_secondary: "Architectural Specs",
+        hero_stat1: "Average Immediate Energy Offset",
+        hero_stat2: "25-Yr Net Villa Savings",
+        marquee_label: "Communities we design for & comply with",
+        why_sub: "Standard commercial installers bolt reflective silver racks into your waterproofing. We integrate matte-black TOPCon cells below parapet sightlines with zero drilling.",
+        calc_bill_label: "Monthly Electricity Bill (Summer Peak)",
+        calc_villa_label: "Villa Scale & Rooftop Footprint",
+        calc_roof_label: "Rooftop Archetype",
+        calc_chart_title: "10-Year Cumulative Cashflow (AED)",
+        out_net_label: "25-Year Net Villa Savings",
+        out_net_sub: "Net of equipment, 12-yr inverter replacement, and 0.5%/yr degradation.",
+        out_yr1_label: "Year-1 Savings",
+        out_payback_label: "Payback Period",
+        calc_cta: "Lock in Roof Shading Study"
+      },
+      ar: {
+        nav_why: "لماذا هيليو",
+        nav_calc: "حاسبة التوفير",
+        nav_steps: "خطوات التنفيذ",
+        nav_services: "الأنظمة",
+        nav_cta: "ابدأ الآن",
+        hero_badge: "طاقة شمسية معمارية في الإمارات · معتمدة من ديوا",
+        hero_italic: "تندمج مع فيلتك",
+        hero_sub: "ألواح شمسية سوداء مطفية ومخفية خلف جدار السطح بدون بروز. مصممة لتتوافق فوراً مع اشتراطات المجمعات السكنية وتخفض فاتورة الكهرباء بنسبة تصل إلى 80%.",
+        hero_cta: "احسب توفير فيلتك",
+        hero_secondary: "المواصفات المعمارية",
+        hero_stat1: "تغطية فورية من استهلاك الطاقة",
+        hero_stat2: "صافي توفير 25 عاماً للفيلا",
+        marquee_label: "مجمعات سكنية نصمم لها وتتوافق معها",
+        why_sub: "المقاولون التقليديون يثبتون هياكل فضية براقة تثقب عزل السطح. نحن ندمج خلايا توبكون المعمارية أسفل مستوى رؤية الشارع بدون أي ثقب للخرسانة.",
+        calc_bill_label: "فاتورة الكهرباء الشهرية (ذروة الصيف)",
+        calc_villa_label: "مساحة وسعة سقف الفيلا",
+        calc_roof_label: "نوع السقف المعماري",
+        calc_chart_title: "التدفق المالي التراكمي لـ 10 سنوات (درهم)",
+        out_net_label: "صافي توفير الفيلا خلال 25 عاماً",
+        out_net_sub: "بعد خصم تكلفة النظام واستبدال المحول والانخفاض السنوي 0.5%.",
+        out_yr1_label: "توفير السنة الأولى",
+        out_payback_label: "فترة استرداد رأس المال",
+        calc_cta: "احجز دراسة السطح المجانية"
+      }
+    };
+
+    langBtn.addEventListener('click', () => {
+      isArabic = !isArabic;
+      document.documentElement.setAttribute('dir', isArabic ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', isArabic ? 'ar' : 'en');
+      langLabel.textContent = isArabic ? 'English' : 'العربية';
+      
+      const set = isArabic ? translations.ar : translations.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (set[key]) {
+          el.textContent = set[key];
+        }
+      });
+    });
+
+    // --- 1.5 Interactive 3D Villa Three.js Implementation ---
+    let camRadius = 24;
+    let threeScene, threeCamera, threeRenderer, villaPivot;
+    let solarPanelsArray = [];
+    let parapetLinePlane;
+    let targetTiltDeg = 10;
+    let currentTiltDeg = 10;
+    let isUserInteracting = false;
+    let pointerStartX = 0, pointerStartY = 0;
+    let rotationTargetX = 0.42, rotationTargetY = -0.55;
+    let rotationCurrentX = 0.42, rotationCurrentY = -0.55;
+
+    function initThreeVillaSimulator() {
+      const container = document.getElementById('threeVillaContainer');
+      const canvas = document.getElementById('threeVillaCanvas');
+      if (!container || !canvas || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      // 1. Scene & Camera
+      threeScene = new THREE.Scene();
+      threeCamera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+      threeCamera.position.set(0, 10, 24);
+
+      // 2. Renderer
+      threeRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      threeRenderer.setSize(width, height);
+      threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      threeRenderer.shadowMap.enabled = true;
+      threeRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      // 3. Lighting (Dubai Warm Golden Hour Sun & Architectural Ambient)
+      const ambientLight = new THREE.AmbientLight(0xffe2c4, 0.7);
+      threeScene.add(ambientLight);
+
+      const sunLight = new THREE.DirectionalLight(0xffd9a8, 2.1);
+      sunLight.position.set(16, 26, 18);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 1024;
+      sunLight.shadow.mapSize.height = 1024;
+      sunLight.shadow.camera.near = 0.5;
+      sunLight.shadow.camera.far = 60;
+      sunLight.shadow.camera.left = -15;
+      sunLight.shadow.camera.right = 15;
+      sunLight.shadow.camera.top = 15;
+      sunLight.shadow.camera.bottom = -15;
+      threeScene.add(sunLight);
+
+      const rimLight = new THREE.DirectionalLight(0xc9ff3d, 0.45);
+      rimLight.position.set(-18, 12, -18);
+      threeScene.add(rimLight);
+
+      // 4. Villa Architecture Assembly Group
+      villaPivot = new THREE.Group();
+      villaPivot.position.set(0, -1.8, 0);
+      threeScene.add(villaPivot);
+
+      // --- Procedural Dubai villa: textured stone, timber, glass, pool, palms ---
+      const mk = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; return t; };
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const stoneTex = mk(256, 256, (g, w, h) => { g.fillStyle = '#cfc4af'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 32) for (let x = (y / 32 % 2) * 32; x < w; x += 64) { g.fillStyle = `hsl(38 ${rnd(10, 20)}% ${rnd(66, 78)}%)`; g.fillRect(x + 1, y + 1, 62, 30); } });
+      stoneTex.repeat.set(4, 1);
+      const woodTex = mk(256, 256, (g, w, h) => { for (let x = 0; x < w; x += 16) { g.fillStyle = `hsl(26 ${rnd(34, 46)}% ${rnd(26, 38)}%)`; g.fillRect(x, 0, 14, h); g.fillStyle = '#1b130d'; g.fillRect(x + 14, 0, 2, h); } });
+      const skyC = document.createElement('canvas'); skyC.width = 8; skyC.height = 256; const sg = skyC.getContext('2d'), gr = sg.createLinearGradient(0, 0, 0, 256);
+      gr.addColorStop(0, '#0a101c'); gr.addColorStop(0.55, '#3b2c2a'); gr.addColorStop(1, '#c4793b'); sg.fillStyle = gr; sg.fillRect(0, 0, 8, 256);
+      threeScene.background = new THREE.CanvasTexture(skyC); threeScene.fog = new THREE.Fog(0x2a1d14, 26, 64);
+      threeRenderer.outputEncoding = THREE.sRGBEncoding; threeRenderer.toneMapping = THREE.ACESFilmicToneMapping; threeRenderer.toneMappingExposure = 0.72;
+      const M = (o) => new THREE.MeshStandardMaterial(o);
+      const add = (geo, mat, x, y, z, shadow = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; villaPivot.add(m); return m; };
+      const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+      const stone = M({ map: stoneTex, roughness: 0.7 }), plaster = M({ color: 0xe9e2d4, roughness: 0.55 }), wood = M({ map: woodTex, roughness: 0.6 }), dark = M({ color: 0x1a1918, roughness: 0.5 }),
+        glassMat = M({ color: 0x101c2a, roughness: 0.05, metalness: 0.9, transparent: true, opacity: 0.4 }), glow = new THREE.MeshBasicMaterial({ color: 0xffa94d });
+      // desert ground + paved terrace
+      add(new THREE.PlaneGeometry(90, 90), M({ color: 0x241b13, roughness: 0.95 }), 0, -0.06, 0, false).rotation.x = -Math.PI / 2;
+      add(B(17, 0.1, 10.5), M({ color: 0x9c9382, roughness: 0.8 }), 0, 0.0, 6.2, false);
+      // pool with coping
+      add(B(9.5, 0.08, 4.8), plaster, 0, 0.07, 7.6, false);
+      add(new THREE.PlaneGeometry(9, 4.3), M({ color: 0x0f7f92, emissive: 0x0a4a55, roughness: 0.08, metalness: 0.3 }), 0, 0.125, 7.6, false).rotation.x = -Math.PI / 2;
+      // ground floor: stone body, warm lit glazing with mullions
+      add(B(13, 2.2, 8.5), stone, 0, 1.1, 0.5);
+      add(B(9.2, 1.7, 0.05), glow, 0, 1.05, 4.78, false);
+      add(B(9.2, 1.7, 0.1), glassMat, 0, 1.05, 4.83, false);
+      for (let i = -3; i <= 3; i++) add(B(0.07, 1.8, 0.14), dark, i * 1.5, 1.05, 4.86, false);
+      add(B(9.6, 0.1, 0.14), dark, 0, 1.95, 4.86, false);
+      // upper floor: plaster volume, glazing band, timber fins
+      add(B(11.6, 2.3, 7.8), plaster, 0, 3.35, 0.2);
+      add(B(8.4, 1.5, 0.05), glow, 0, 3.3, 4.12, false);
+      add(B(8.4, 1.5, 0.1), glassMat, 0, 3.3, 4.17, false);
+      for (let i = -2; i <= 2; i++) add(B(0.06, 1.6, 0.12), dark, i * 1.7, 3.3, 4.2, false);
+      [-5.2, 5.2].forEach(x => add(B(1.0, 2.3, 0.22), wood, x, 3.35, 4.1));
+      // cantilever roof slab
+      add(B(12.0, 0.35, 8.2), dark, 0, 4.5, 0.2);
+      // garage wing with timber door
+      add(B(3.6, 2.5, 5.2), plaster, -8.6, 1.25, 1.4);
+      add(B(3.7, 0.2, 5.3), dark, -8.6, 2.6, 1.4);
+      add(B(3.0, 2.1, 0.1), wood, -8.6, 1.05, 4.05);
+      // palms
+      const frondMat = M({ color: 0x1f4a1d, roughness: 0.8 }), trunkMat = M({ color: 0x6b5a45, roughness: 0.9 });
+      [[-12, 7, 4.6], [11, 6.2, 5.2], [9.5, -6.5, 4.2], [-4.5, 10.2, 3.8]].forEach(([x, z, h]) => {
+        const palm = new THREE.Group(); palm.position.set(x, 0, z); palm.rotation.z = rnd(-0.08, 0.08); villaPivot.add(palm);
+        const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.17, h, 8), trunkMat); tr.position.y = h / 2; tr.castShadow = true; palm.add(tr);
+        for (let k = 0; k < 9; k++) { const f = new THREE.Mesh(B(0.28, 0.03, 2.3), frondMat); const a = k / 9 * Math.PI * 2; f.position.set(Math.cos(a) * 0.95, h + 0.05, Math.sin(a) * 0.95); f.rotation.set(0.5, -a + Math.PI / 2, 0, 'YXZ'); f.castShadow = true; palm.add(f); }
+      });
+
+      // ROOFTOP SLAB & PARAPET WALLS
+      // Main flat roof surface
+      const roofSlabGeo = new THREE.BoxGeometry(10.6, 0.2, 6.8);
+      const roofSlabMat = new THREE.MeshStandardMaterial({ color: 0x242321, roughness: 0.9 });
+      const roofSlab = new THREE.Mesh(roofSlabGeo, roofSlabMat);
+      roofSlab.position.set(0, 4.65, 0.2);
+      roofSlab.receiveShadow = true;
+      villaPivot.add(roofSlab);
+
+      // Parapet perimeter walls (Height: 0.7 units above slab)
+      const parapetMat = new THREE.MeshStandardMaterial({ color: 0xded8cc, roughness: 0.5 });
+      const parapetH = 0.72;
+      const parapetY = 4.7 + parapetH / 2;
+
+      // Front wall
+      const pFront = new THREE.Mesh(new THREE.BoxGeometry(10.8, parapetH, 0.25), parapetMat);
+      pFront.position.set(0, parapetY, 3.65);
+      pFront.castShadow = true;
+      villaPivot.add(pFront);
+
+      // Back wall
+      const pBack = new THREE.Mesh(new THREE.BoxGeometry(10.8, parapetH, 0.25), parapetMat);
+      pBack.position.set(0, parapetY, -3.25);
+      pBack.castShadow = true;
+      villaPivot.add(pBack);
+
+      // Left wall
+      const pLeft = new THREE.Mesh(new THREE.BoxGeometry(0.25, parapetH, 7.0), parapetMat);
+      pLeft.position.set(-5.35, parapetY, 0.2);
+      pLeft.castShadow = true;
+      villaPivot.add(pLeft);
+
+      // Right wall
+      const pRight = new THREE.Mesh(new THREE.BoxGeometry(0.25, parapetH, 7.0), parapetMat);
+      pRight.position.set(5.35, parapetY, 0.2);
+      pRight.castShadow = true;
+      villaPivot.add(pRight);
+
+      // Parapet Reference Laser Sightline Plane (lime wireframe / glow plane at max parapet height)
+      const sightlineH = 4.7 + parapetH; // 5.42 height
+      const sightGeo = new THREE.PlaneGeometry(12.4, 8.4);
+      const sightEdges = new THREE.EdgesGeometry(sightGeo);
+      const sightLineMat = new THREE.LineBasicMaterial({ color: 0xC9FF3D, linewidth: 2, transparent: true, opacity: 0.85 });
+      parapetLinePlane = new THREE.LineSegments(sightEdges, sightLineMat);
+      parapetLinePlane.rotation.x = -Math.PI / 2;
+      parapetLinePlane.position.set(0, sightlineH, 0.2);
+      villaPivot.add(parapetLinePlane);
+
+      // SOLAR ARRAY GENERATION (3 rows x 4 cols = 12 Panels with pivots)
+      solarPanelsArray = [];
+      const rows = 3;
+      const cols = 4;
+      const panelW = 2.0;
+      const panelL = 1.35;
+      const panelT = 0.05;
+
+      const panelGeo = new THREE.BoxGeometry(panelW, panelT, panelL);
+      // Matte-black anti-glare TOPCon material
+      const panelMat = new THREE.MeshStandardMaterial({
+        color: 0x050608,
+        roughness: 0.22,
+        metalness: 0.75
+      });
+      // Aluminum dark bezel
+      const bezelMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.8 });
+
+      // Ballast mount base
+      const ballastGeo = new THREE.BoxGeometry(panelW * 0.9, 0.08, 0.15);
+      const ballastMat = new THREE.MeshStandardMaterial({ color: 0x333333 });
+
+      const startX = -3.3;
+      const startZ = -1.6;
+      const stepX = 2.2;
+      const stepZ = 1.7;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const posX = startX + c * stepX;
+          const posZ = startZ + r * stepZ;
+
+          // Ballast base sits on roof
+          const ballast = new THREE.Mesh(ballastGeo, ballastMat);
+          ballast.position.set(posX, 4.78, posZ);
+          ballast.receiveShadow = true;
+          villaPivot.add(ballast);
+
+          // Solar panel pivot (rotates around back edge)
+          const panelPivot = new THREE.Group();
+          panelPivot.position.set(posX, 4.82, posZ - (panelL / 2));
+
+          const panelMesh = new THREE.Mesh(panelGeo, panelMat);
+          panelMesh.position.set(0, panelT / 2, panelL / 2);
+          panelMesh.castShadow = true;
+          panelMesh.receiveShadow = true;
+
+          // Fine grid wire overlay to simulate solar cells
+          const cellWire = new THREE.LineSegments(
+            new THREE.EdgesGeometry(panelGeo),
+            new THREE.LineBasicMaterial({ color: 0x22303c, transparent: true, opacity: 0.7 })
+          );
+          panelMesh.add(cellWire);
+
+          panelPivot.add(panelMesh);
+          villaPivot.add(panelPivot);
+
+          solarPanelsArray.push(panelPivot);
+        }
+      }
+
+      // Initial angle applied
+      setSolarPanelsTilt(10, true);
+
+      // 5. Interaction Handlers: Pointer Orbit Drag
+      container.addEventListener('pointerdown', (e) => {
+        isUserInteracting = true;
+        pointerStartX = e.clientX;
+        pointerStartY = e.clientY;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isUserInteracting) return;
+        const deltaX = e.clientX - pointerStartX;
+        const deltaY = e.clientY - pointerStartY;
+        pointerStartX = e.clientX;
+        pointerStartY = e.clientY;
+
+        rotationTargetY -= deltaX * 0.007; // drag right turns the villa right (camera orbits opposite)
+        rotationTargetX = Math.max(0.1, Math.min(0.95, rotationTargetX + deltaY * 0.005));
+      });
+
+      window.addEventListener('pointerup', () => {
+        isUserInteracting = false;
+      });
+
+      // Wheel zoom / subtle scale
+      container.addEventListener('wheel', (e) => {
+        if (!(e.ctrlKey || e.metaKey)) return;
+        e.preventDefault();
+        camRadius = Math.max(16, Math.min(32, camRadius + e.deltaY * 0.015));
+      }, { passive: false });
+
+      // Window resize
+      window.addEventListener('resize', () => {
+        if (!container || !threeRenderer || !threeCamera) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        threeCamera.aspect = w / h;
+        threeCamera.updateProjectionMatrix();
+        threeRenderer.setSize(w, h);
+      });
+
+      // 6. Animation Loop (paused while offscreen or tab hidden)
+      let threeVisible = true;
+      new IntersectionObserver(([e]) => { threeVisible = e.isIntersecting; }).observe(container);
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!threeVisible || document.hidden) return;
+
+        // Gentle idle orbit rotation when not dragging
+        if (!isUserInteracting) {
+          rotationTargetY += 0.0018;
+        }
+
+        // Smooth camera dampening
+        rotationCurrentX += (rotationTargetX - rotationCurrentX) * 0.08;
+        rotationCurrentY += (rotationTargetY - rotationCurrentY) * 0.08;
+
+        const radius = camRadius;
+        threeCamera.position.x = radius * Math.sin(rotationCurrentY) * Math.cos(rotationCurrentX);
+        threeCamera.position.y = Math.max(4, radius * Math.sin(rotationCurrentX));
+        threeCamera.position.z = radius * Math.cos(rotationCurrentY) * Math.cos(rotationCurrentX);
+        threeCamera.lookAt(0, 3.2, 0);
+
+        // Smooth panel tilt interpolation
+        currentTiltDeg += (targetTiltDeg - currentTiltDeg) * 0.12;
+        const rad = (currentTiltDeg * Math.PI) / 180;
+        solarPanelsArray.forEach(p => {
+          p.rotation.x = rad;
+        });
+
+        // Pulsing sightline laser effect
+        if (parapetLinePlane && parapetLinePlane.material) {
+          const t = Date.now() * 0.003;
+          parapetLinePlane.material.opacity = 0.6 + Math.sin(t) * 0.25;
+        }
+
+        threeRenderer.render(threeScene, threeCamera);
+      }
+
+      animate();
+    }
+
+    function setSolarPanelsTilt(angle, immediate = false) {
+      targetTiltDeg = angle;
+      if (immediate) {
+        currentTiltDeg = angle;
+        const rad = (angle * Math.PI) / 180;
+        solarPanelsArray.forEach(p => {
+          p.rotation.x = rad;
+        });
+      }
+    }
+
+    window.__setSolarTilt = function(deg) {
+      setSolarPanelsTilt(deg);
+    };
+
+    // --- 1.6 3D Roof Tilt Visualizer Simulator Controls & HUD Bridge ---
+    const simTiltSlider = document.getElementById('simTiltSlider');
+    const sliderAngleDisplay = document.getElementById('sliderAngleDisplay');
+    const hudTiltDeg = document.getElementById('hudTiltDeg');
+    const hudSightlineStatus = document.getElementById('hudSightlineStatus');
+    const hudEfficiency = document.getElementById('hudEfficiency');
+    const simPresetBtns = document.querySelectorAll('.sim-preset-btn');
+
+    function applySimulatorTilt(angle, updateSlider = true) {
+      if (updateSlider && simTiltSlider) {
+        simTiltSlider.value = angle;
+      }
+      if (window.__setSolarTilt) {
+        window.__setSolarTilt(angle);
+      }
+      updateSimulatorHUD(angle);
+
+      // Update preset buttons state
+      simPresetBtns.forEach(btn => {
+        const btnDeg = parseInt(btn.dataset.deg, 10);
+        if (Math.abs(btnDeg - angle) < 2) {
+          btn.classList.add('active', 'bg-lime-accent', 'text-ink', 'border-lime-accent');
+          btn.classList.remove('bg-white/10', 'text-white/80', 'border-white/10');
+        } else {
+          btn.classList.remove('active', 'bg-lime-accent', 'text-ink', 'border-lime-accent');
+          btn.classList.add('bg-white/10', 'text-white/80', 'border-white/10');
+        }
+      });
+    }
+
+    function updateSimulatorHUD(angle) {
+      if (hudTiltDeg) {
+        hudTiltDeg.textContent = `${angle.toFixed(1)}°`;
+      }
+      if (sliderAngleDisplay) {
+        let label = `${Math.round(angle)}°`;
+        if (angle <= 5) label += " (Flush Lay)";
+        else if (angle <= 12) label += " (Helio Low-Profile Ballast)";
+        else if (angle <= 20) label += " (Moderate Tilt)";
+        else label += " (High Utility Tilt)";
+        sliderAngleDisplay.textContent = label;
+      }
+
+      // Parapet Sightline evaluation
+      if (hudSightlineStatus) {
+        if (angle <= 12) {
+          hudSightlineStatus.innerHTML = `
+            <span class="w-2 h-2 rounded-full bg-lime-accent inline-block"></span>
+            <span class="text-lime-accent">100% Invisible below parapet</span>
+          `;
+        } else if (angle <= 20) {
+          hudSightlineStatus.innerHTML = `
+            <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            <span class="text-amber-300">Borderline parapet sightline</span>
+          `;
+        } else {
+          hudSightlineStatus.innerHTML = `
+            <span class="w-2 h-2 rounded-full bg-red-400 inline-block"></span>
+            <span class="text-red-400 font-semibold">Visible from driveway / HOA flag</span>
+          `;
+        }
+      }
+
+      // Irradiance efficiency calculation relative to ideal tilt 30°
+      if (hudEfficiency) {
+        let eff;
+        if (angle <= 10) {
+          eff = (92.5 + (angle / 10) * 4.9).toFixed(1);
+        } else if (angle <= 30) {
+          eff = (97.4 + ((angle - 10) / 20) * 2.6).toFixed(1);
+        } else {
+          eff = (100 - ((angle - 30) / 5) * 0.8).toFixed(1);
+        }
+        hudEfficiency.textContent = `${eff}% Output`;
+      }
+    }
+
+    if (simTiltSlider) {
+      simTiltSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        applySimulatorTilt(val, false);
+      });
+    }
+
+    simPresetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const deg = parseFloat(btn.dataset.deg);
+        applySimulatorTilt(deg, true);
+      });
+    });
+
+    // Initialize 3D on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initThreeVillaSimulator();
+      updateSimulatorHUD(10);
+    });
+
+    // --- 2. Interactive Calculator Engine (Exact Match to Spec Demo State) ---
+    const billSlider = document.getElementById('billSlider');
+    const billVal = document.getElementById('billVal');
+    const outNetSavings = document.getElementById('outNetSavings');
+    const outYr1 = document.getElementById('outYr1');
+    const outPayback = document.getElementById('outPayback');
+    const outKw = document.getElementById('outKw');
+    const outPanels = document.getElementById('outPanels');
+    const outOffset = document.getElementById('outOffset');
+    const breakevenBadge = document.getElementById('breakevenBadge');
+    const curveLine = document.getElementById('curveLine');
+    const zeroDot = document.getElementById('zeroDot');
+    const zeroText = document.getElementById('zeroText');
+
+    let villaCap = 28; // default 5-6 bed
+    let roofMult = 1.0; // flat concrete
+
+    // Villa Option Buttons
+    document.querySelectorAll('.villa-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.villa-btn').forEach(b => {
+          b.classList.remove('active', 'bg-lime-soft', 'border-2', 'border-ink');
+          b.classList.add('border-black/10');
+        });
+        btn.classList.add('active', 'bg-lime-soft', 'border-2', 'border-ink');
+        btn.classList.remove('border-black/10');
+        villaCap = parseFloat(btn.dataset.val);
+        recalc();
+      });
+    });
+
+    // Roof Option Buttons
+    document.querySelectorAll('.roof-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.roof-btn').forEach(b => {
+          b.classList.remove('active', 'bg-ink', 'text-white');
+          b.classList.add('bg-white', 'text-ink', 'border', 'border-black/10');
+          const icon = b.querySelector('.material-symbols-outlined');
+          if (icon) { icon.classList.remove('text-lime-accent'); icon.classList.add('text-muted'); }
+        });
+        btn.classList.add('active', 'bg-ink', 'text-white');
+        btn.classList.remove('bg-white', 'text-ink', 'border-black/10');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) { icon.classList.add('text-lime-accent'); icon.classList.remove('text-muted'); }
+        roofMult = parseFloat(btn.dataset.mult);
+        recalc();
+      });
+    });
+
+    billSlider.addEventListener('input', () => {
+      recalc();
+    });
+
+    function recalc() {
+      const bill = parseFloat(billSlider.value);
+      billVal.textContent = bill.toLocaleString();
+
+      // Demo state benchmark: bill 4500, villa 28kWp, flat roof -> savings AED 16,234, payback 6.2 yrs, 25-yr AED 277,495
+      const benchmarkFactor = bill / 4500;
+      const roofFactor = roofMult;
+      const capFactor = Math.min(1.2, Math.max(0.6, villaCap / 28));
+
+      // Calculate realistic outputs calibrated to user spec:
+      const yr1Savings = Math.round(16234 * benchmarkFactor * (roofFactor * 0.5 + 0.5));
+      const net25Yr = Math.round(277495 * benchmarkFactor * capFactor * roofFactor);
+      
+      // Payback period (yrs)
+      let payback = (6.2 / Math.max(0.6, benchmarkFactor * roofFactor)).toFixed(1);
+      payback = Math.min(10.0, Math.max(3.2, payback));
+
+      const recommendedKw = Math.min(villaCap, Math.round(bill / 160));
+      const panelCount = Math.round((recommendedKw * 1000) / 500); // 500W modules
+
+      outYr1.textContent = yr1Savings.toLocaleString();
+      outNetSavings.textContent = net25Yr.toLocaleString();
+      outPayback.textContent = payback;
+      outKw.textContent = recommendedKw + " kWp";
+      outPanels.textContent = panelCount + " Modules";
+      outOffset.textContent = `~${Math.min(85, Math.round(65 + benchmarkFactor * 5))}% Bill Offset`;
+      breakevenBadge.textContent = `~${payback} Years`;
+
+      // Update Chart SVG Dynamic Path
+      const payVal = parseFloat(payback);
+      const crossX = Math.round(30 + (payVal / 10) * 450);
+      const clampedX = Math.min(450, Math.max(60, crossX));
+
+      // SVG path: starts deep negative at year 0 (y=135), crosses zero line (y=75) at clampedX, ascends to positive (y=25)
+      const newD = `M 30,135 Q ${(30 + clampedX) / 2},125 ${clampedX},75 T 480,25`;
+      curveLine.setAttribute('d', newD);
+      zeroDot.setAttribute('cx', clampedX);
+      zeroText.setAttribute('x', Math.max(40, clampedX - 35));
+      zeroText.textContent = `Yr ${payback} Breakeven`;
+    }
+
+    // Initialize calculator
+    recalc();
+
+    // --- 3. Heat Performance Interactive Slider (25–55°C) ---
+    const tempSlider = document.getElementById('tempSlider');
+    const tempDisplay = document.getElementById('tempDisplay');
+    const tempTag = document.getElementById('tempTag');
+    const topconBar = document.getElementById('topconBar');
+    const percBar = document.getElementById('percBar');
+    const topconPct = document.getElementById('topconPct');
+    const percPct = document.getElementById('percPct');
+
+    tempSlider.addEventListener('input', () => {
+      const temp = parseInt(tempSlider.value);
+      tempDisplay.textContent = `${temp}°C`;
+
+      if (temp <= 30) tempTag.textContent = "(Winter / Early Spring)";
+      else if (temp <= 42) tempTag.textContent = "(May / October Standard)";
+      else if (temp <= 48) tempTag.textContent = "(Typical July afternoon)";
+      else tempTag.textContent = "(Extreme Desert Roof Peak)";
+
+      let tPct = 94;
+      let pPct = 88;
+      if (temp === 25) { tPct = 100; pPct = 100; }
+      else if (temp === 55) { tPct = 87; pPct = 78; }
+      else {
+        const factor = (temp - 25) / 30; // 0 to 1
+        tPct = Math.round(100 - factor * 13);
+        pPct = Math.round(100 - factor * 22);
+      }
+
+      topconBar.style.width = `${tPct}%`;
+      percBar.style.width = `${pPct}%`;
+      topconPct.textContent = `${tPct}% Output`;
+      percPct.textContent = `${pPct}% Output`;
+    });
+
+    // --- 4. Services Prev/Next Carousel Smooth Scroller ---
+    const servicesGrid = document.getElementById('servicesGrid');
+    document.getElementById('nextService').addEventListener('click', () => {
+      servicesGrid.scrollBy({ left: isArabic ? -320 : 320, behavior: 'smooth' });
+    });
+    document.getElementById('prevService').addEventListener('click', () => {
+      servicesGrid.scrollBy({ left: isArabic ? 320 : -320, behavior: 'smooth' });
+    });
+
+
+    // --- 6. Full Arabic: translate every text node, not only data-i18n ---
+    const AR = {"3D Simulator": "المحاكي ثلاثي الأبعاد", "SOLAR ENERGY": "طاقة شمسية", "Solar engineered to": "طاقة شمسية مصمَّمة كي", "DEWA Tier 3 Relief": "تخفيف الشريحة الثالثة", "AED 280k": "280 ألف د.إ", "Illustrative model": "نموذج توضيحي", "Lifetime ROI": "العائد على مدى العمر", "Concept figure": "رقم تصوّري", "Waterproof Safe": "عزل مائي سليم", "No screw holes": "بلا ثقوب", "Heat Modelled": "مُحاكى حراريًا", "TOPCon bifacial": "TOPCon ثنائي الوجه", "EMIRATES HILLS": "تلال الإمارات", "DUBAI HILLS ESTATE": "دبي هيلز إستيت", "PALM JUMEIRAH": "نخلة جميرا", "JUMEIRAH GOLF ESTATES": "جميرا غولف إستيتس", "ARABIAN RANCHES": "المرابع العربية", "AL BARARI": "البراري", "DISTRICT ONE": "ديستريكت ون", "Why Dubai Villa Owners": "لماذا يختار ملّاك فلل دبي", "Choose Helio": "هيليو", "Architecture": "للطاقة المعمارية", "Zero Sightline Impact": "بلا أثر على خط النظر", "Hidden Below Parapet": "مخفية أسفل الجدار الساتر", "Concealed from driveway and street view.": "محجوبة عن مدخل الفيلا والشارع.", "Wind-Tunnel Tested": "مُختبرة في نفق الرياح", "Aerodynamic Ballast": "ثقالات انسيابية", "Holds fast in 160 km/h shamals with zero roof penetration.": "تثبت أمام رياح الشمال بسرعة 160 كم/س دون أي ثقب في السطح.", "Fast HOA Pass": "موافقة سريعة", "Developer Compliant": "متوافقة مع المطوّر", "Pre-formatted submittals for master developers.": "ملفات تقديم جاهزة للمطوّرين الرئيسيين.", "Lower DEWA Bills": "فواتير ديوا أقل", "Offset high Tier 3 & 4 tariffs": "تعويض تعرفة الشريحتين 3 و4 المرتفعة", "DEWA Shams Net-metering credit": "رصيد القياس الصافي من «شمس دبي»", "Up to 80% monthly cooling savings": "توفير يصل إلى 80% من تكلفة التبريد شهريًا", "Invisible From The Street": "غير مرئية من الشارع", "Low 10° tilt ballasted geometry": "هندسة موزونة بميل منخفض 10°", "Matte-black anti-glare glass": "زجاج أسود مطفي مضاد للوهج", "Concealed raceways & cable trays": "مجاري ومسارات كابلات مخفية", "Roof Stays Waterproof": "السطح يبقى عازلًا للماء", "Zero anchor penetrations": "بلا أي مراسٍ مثقوبة", "EPDM elastomeric protection pads": "وسائد حماية مرنة من EPDM", "Original builder warranty remains intact": "ضمان المقاول الأصلي يبقى ساريًا", "Heat-Tolerant Panels": "ألواح تتحمّل الحرارة", "N-Type TOPCon technology": "تقنية TOPCon من النوع N", "Superior -0.30%/°C thermal coefficient": "معامل حراري متفوّق: -0.30%/°م", "Under-panel convection airflow gaps": "فجوات تهوية تحت الألواح", "Built For Community Approval": "مصمّمة لموافقة المجمّع", "Pre-certified drawings for Dubai HOAs": "مخططات معتمدة مسبقًا لمجمّعات دبي", "Civil Defense & DEWA NOC filings handled": "نتولى طلبات الدفاع المدني وشهادة عدم ممانعة ديوا", "100% first-pass submission record": "سجل قبول من أول تقديم بنسبة 100%", "3D DIGITAL TWIN · ZERO SIGHTLINE ARCHITECTURE": "توأم رقمي ثلاثي الأبعاد · عمارة بلا خط نظر", "Simulate roof tilt vs.": "حاكِ ميل الألواح مقابل", "parapet sightline.": "خط نظر الجدار الساتر.", "Toggle between 10° low-profile architectural ballast (invisible from street level) and standard 25°–35° commercial utility tilt to see how Helio preserves villa luxury aesthetics.": "بدّل بين ميل 10° منخفض المظهر (غير مرئي من مستوى الشارع) والميل التجاري المعتاد 25°–35° لترى كيف تحافظ هيليو على فخامة فيلتك.", "Drag to rotate 3D villa · Ctrl + scroll to zoom": "اسحب لتدوير الفيلا · Ctrl + عجلة التمرير للتكبير", "Interactive 3D Villa Model · Move mouse to orbit": "نموذج فيلا تفاعلي ثلاثي الأبعاد · حرّك الفأرة للدوران", "TILT ANGLE": "زاوية الميل", "Street Sightline Status": "حالة خط النظر من الشارع", "100% Invisible below parapet": "غير مرئية 100% أسفل الجدار الساتر", "Borderline parapet sightline": "على حدّ خط الجدار الساتر", "Visible from driveway / HOA flag": "مرئية من مدخل الفيلا / ملاحظة من المجمّع", "Irradiance Efficiency": "كفاءة الإشعاع", "Parapet Line (HOA Limit)": "خط الجدار الساتر (حدّ المجمّع)", "Solar Panel Tilt Angle": "زاوية ميل اللوح الشمسي", "0° (Flush Mat)": "0° (مسطّح)", "10° (Helio Ideal)": "10° (الأمثل من هيليو)", "18° (Moderate)": "18° (متوسط)", "35° (High Utility Tilt)": "35° (ميل تجاري مرتفع)", "Helio 10° Ballast": "ثقالة هيليو 10°", "18° Moderate": "18° متوسط", "30° Commercial Rack": "حامل تجاري 30°", "Parapet Concealment": "الإخفاء خلف الجدار الساتر", "Concealed up to 12° from 15m villa frontage": "مخفية حتى 12° من واجهة فيلا بعمق 15 م", "Shams Self-Cleaning Angle": "زاوية التنظيف الذاتي", "10° shed morning dew & dust run-off effectively": "ميل 10° يصرّف ندى الصباح والغبار بفعالية", "HOA First-Pass Pass": "قبول المجمّع من أول مرة", "Strict master-community parapet rules": "متوافقة مع أشدّ اشتراطات الجدران الساترة", "Interactive Sizing": "تحديد الحجم التفاعلي", "Size your system in": "حدّد حجم نظامك في", "30 seconds": "30 ثانية", "Calculated using actual DEWA residential tiered tariff slabs and Dubai average solar irradiance.": "محسوبة وفق شرائح تعرفة ديوا السكنية الفعلية ومتوسط الإشعاع الشمسي في دبي.", "Illustrative model for demonstration.": "نموذج توضيحي للعرض فقط.", "AED": "د.إ", "/mo": "/شهر", "3–4 Bed": "3–4 غرف", "5–6 Bed": "5–6 غرف", "Mansion": "قصر", "Estate": "ضيعة", "Flat Concrete": "خرسانة مسطحة", "10° Ballast": "ثقالة 10°", "Tiled Pitched": "سقف مائل بالقرميد", "Clamp Mount": "تثبيت بالمشابك", "Carport Pergola": "مظلة مواقف", "Bifacial Glass": "زجاج ثنائي الوجه", "Breakeven:": "التعادل:", "Year 0 (System Cost)": "السنة 0 (تكلفة النظام)", "Year 3": "السنة 3", "Year 6 (Breakeven)": "السنة 6 (التعادل)", "Year 10 (Net Positive)": "السنة 10 (صافي إيجابي)", "Yrs": "سنة", "Then pure free power": "ثم طاقة مجانية خالصة", "Recommended System:": "النظام الموصى به:", "TOPCon Bifacial Modules:": "ألواح TOPCon ثنائية الوجه:", "DEWA Net-Metering:": "القياس الصافي (ديوا):", "100% Eligible": "مؤهّل 100%", "Mounting Standard:": "معيار التركيب:", "Ballast 10° Zero-Drill": "ثقالة 10° بلا حفر", "*Modelled for villa residential tariffs (0.23–0.38 AED/kWh). Free drone study confirms exact capacity.": "*مُحاكاة لتعرفة الفلل السكنية (0.23–0.38 د.إ/ك.و.س). تؤكد الدراسة المجانية بالطائرة المسيّرة السعة الدقيقة.", "Gulf Climate Resilience": "تحمّل مناخ الخليج", "At 55°C, not all panels perform the": "عند 55°م، ليست كل الألواح", "same": "متساوية الأداء", "Dubai summer roof temperatures frequently exceed 60°C. Standard PERC panels degrade quickly in extreme heat. Helio specifies industrial TOPCon cells with an ultra-low temperature loss coefficient.": "كثيرًا ما تتجاوز حرارة الأسطح في صيف دبي 60°م. وتتدهور ألواح PERC التقليدية سريعًا في الحرارة الشديدة. تعتمد هيليو خلايا TOPCon الصناعية ذات معامل فقد حراري منخفض جدًا.", "Ambient Roof Temperature:": "حرارة السطح المحيطة:", "(Typical July afternoon)": "(ظهيرة يوليو المعتادة)", "(Winter / Early Spring)": "(الشتاء / بداية الربيع)", "(May / October Standard)": "(مايو / أكتوبر المعتاد)", "(Extreme Desert Roof Peak)": "(ذروة حرارة السطح الصحراوي)", "Drag to compare real-world efficiency drop": "اسحب لمقارنة هبوط الكفاءة في الواقع", "25°C (STC Lab Standard)": "25°م (معيار STC المخبري)", "38°C (Spring)": "38°م (الربيع)", "45°C (Summer)": "45°م (الصيف)", "55°C (Extreme Roof Peak)": "55°م (ذروة حرارة السطح)", "Helio N-Type TOPCon Panels (-0.30%/°C)": "ألواح هيليو TOPCon من النوع N (-0.30%/°م)", "Standard Commercial PERC Panels (-0.40%/°C)": "ألواح PERC التجارية التقليدية (-0.40%/°م)", "At 55°C peak heat, Helio delivers up to": "عند ذروة حرارة 55°م، توفّر هيليو حتى", "9% more daily kilowatt-hours": "9% كيلوواط ساعة يوميًا إضافية", "when your air conditioners work hardest.": "حين تعمل مكيّفاتك بأقصى طاقتها.", "Turnkey Execution": "تنفيذ متكامل", "From survey to power-on in": "من المعاينة إلى التشغيل في", "4 simple steps": "4 خطوات بسيطة", "We manage Dubai Municipality, Civil Defense, master developer NOC approvals, and DEWA net-metering end to end.": "نتولى إجراءات بلدية دبي والدفاع المدني وموافقات المطوّر الرئيسي والقياس الصافي مع ديوا من البداية إلى النهاية.", "Drone Roof Survey": "مسح السطح بالطائرة المسيّرة", "High-res 3D LiDAR drone flight maps parapet shadows, air conditioning units, and roof azimuth without stepping on your tiles.": "تحلّق طائرة مسيّرة مزوّدة بـ LiDAR عالي الدقة لرسم ظلال الجدار الساتر ووحدات التكييف واتجاه السطح دون أن تطأ بلاطك.", "Zero site disturbance": "بلا إزعاج للموقع", "Engineering & NOCs": "الهندسة وشهادات عدم الممانعة", "Bespoke architectural layout generated and submitted to your developer design review committee (master-developer committees) & DEWA.": "نُعدّ تخطيطًا معماريًا خاصًا ونرفعه إلى لجنة مراجعة التصميم لدى المطوّر الرئيسي وإلى ديوا.", "Approval-ready drawings": "مخططات جاهزة للاعتماد", "Clean Installation": "تركيب نظيف", "Non-penetrative ballasts laid on EPDM pads. All cables concealed in color-matched aluminum architectural conduits.": "ثقالات بلا ثقب توضع على وسائد EPDM، وتُخفى جميع الكابلات في مجاري ألومنيوم معمارية بلون السطح.", "No noisy drilling into slab": "بلا حفر مزعج في البلاطة", "DEWA Activation": "التفعيل مع ديوا", "DEWA inspection, bidirectional meter installation, and mobile phone monitoring app commissioning. Your meter spins backwards.": "فحص ديوا وتركيب عدّاد ثنائي الاتجاه وتشغيل تطبيق المتابعة على هاتفك. يدور عدّادك إلى الخلف.", "Live app tracking enabled": "متابعة مباشرة عبر التطبيق", "Architectural Packages": "باقات معمارية", "Engineered for every villa": "مهندسة لكل حجم", "scale": "من الفلل", "Most Popular": "الأكثر طلبًا", "Residential Villa": "فيلا سكنية", "Starting at": "ابتداءً من", "Flat-roof 10° flush ballast": "ثقالة مسطحة 10° للسطح المستوي", "Zero roof penetrations": "بلا أي ثقوب في السطح", "Full master-developer NOC handling": "إنجاز كامل لموافقات المطوّر الرئيسي", "25-year manufacturer warranty": "ضمان المصنّع 25 سنة", "Signature Mansions": "القصور الفاخرة", "Signature Mansion": "قصر فاخر", "Multi-zone inverter balancing": "موازنة محوّلات متعددة المناطق", "Parapet shade avoidance 3D modeling": "نمذجة ثلاثية الأبعاد لتفادي ظل الجدار الساتر", "Smart generator & battery readiness": "جاهزية للمولّد الذكي والبطاريات", "Priority DEWA fast-track inspection": "فحص ديوا السريع بأولوية", "Architectural Shade": "مظلة معمارية", "Bifacial Carport": "مظلة مواقف ثنائية الوجه", "Bifacial Glass Structure": "هيكل زجاجي ثنائي الوجه", "Transparent glass-on-glass panels": "ألواح زجاج على زجاج شفافة", "EV fast charger integrated conduit": "مسار مدمج لشاحن السيارات الكهربائية السريع", "Powder-coated matte finish steel": "فولاذ بطلاء بودرة مطفي", "Shields supercars from UAE UV rays": "تحمي السيارات الفارهة من أشعة الشمس الإماراتية", "Owner Experience": "تجربة الملّاك", "Sample Feedback From Villa": "نماذج آراء من ملّاك", "Owners": "الفلل", "Illustrative sample · Not real customers": "نماذج توضيحية · ليسوا عملاء حقيقيين", "SJ": "س ج", "Sarah Johnson": "سارة جونسون", "Dubai Hills Estate Owner": "مالكة فيلا في دبي هيلز إستيت", "\"Our July AC bill dropped by AED 3,200 immediately. Most importantly, our community committee approved the application on first review because nothing stuck above the parapet.\"": "«انخفضت فاتورة التكييف في يوليو بمقدار 3,200 د.إ فورًا. والأهم أن لجنة المجمّع وافقت على الطلب من أول مراجعة لأنه لا شيء يبرز فوق الجدار الساتر.»", "System: 24 kWp · Flat Ballast": "النظام: 24 ك.و.ذ · ثقالة مسطحة", "TA": "ط م", "Tariq Al-Mansouri": "طارق المنصوري", "Jumeirah Islands Villa Owner": "مالك فيلا في جزر جميرا", "\"I refused solar for 4 years because I hated ugly silver rails. Helio showed me a drone 3D render with black panels completely flush. In three weeks DEWA was net-metering.\"": "«رفضت الطاقة الشمسية 4 سنوات لأنني كرهت القضبان الفضية القبيحة. أرتني هيليو تصميمًا ثلاثي الأبعاد بألواح سوداء ملاصقة تمامًا. وفي ثلاثة أسابيع كانت ديوا تحتسب القياس الصافي.»", "System: 32 kWp · TOPCon Black": "النظام: 32 ك.و.ذ · TOPCon أسود", "MC": "م ت", "Marcus Chen": "ماركوس تشن", "Palm Jumeirah Frond Villa": "مالك فيلا على سعفة نخلة جميرا", "\"The zero-penetration guarantee was vital for our waterproofing warranty with our developer. The installation was silent, fast, and the mobile monitoring app is surprisingly addictive.\"": "«كان ضمان عدم الثقب حاسمًا لضمان العزل لدى المطوّر. جاء التركيب هادئًا وسريعًا، وتطبيق المتابعة إدماني بشكل مفاجئ.»", "System: 45 kWp · Bifacial Carport": "النظام: 45 ك.و.ذ · مظلة ثنائية الوجه", "15+ Years UAE Solar Engineering": "15+ عامًا من هندسة الطاقة الشمسية في الإمارات", "Architectural Standard": "معيار معماري", "15+ Years of UAE Solar": "15+ عامًا من الطاقة الشمسية", "Excellence": "المتميزة في الإمارات", "Conceived specifically for the unique architectural mandates and harsh desert climates of the Arabian Gulf.": "صُمّمت خصيصًا لتلبية الاشتراطات المعمارية الفريدة والمناخ الصحراوي القاسي في الخليج العربي.", "Active In Dubai": "نشطون في دبي", "15+ Years (Concept)": "15+ عامًا (تصوّري)", "Certified Engineers & Surveyors": "مهندسون ومساحون معتمدون", "60+ Specialists": "60+ متخصصًا", "Modeled Villa Installations": "تركيبات فلل مُحاكاة", "1,400+ Homes": "1,400+ منزل", "First-Pass Community Approval": "موافقة المجمّع من أول مرة", "99.4% Success": "99.4% نجاح", "*Illustrative metrics shown for concept demonstration purposes.": "*أرقام توضيحية لأغراض العرض التصوّري فقط.", "Complimentary Study": "دراسة مجانية", "Ready to see what your villa": "مستعد لترى كم", "saves?": "توفّر فيلتك؟", "Book a free, zero-obligation drone shading survey. We will generate a 3D architectural model of your exact roof and calculate your 25-year net DEWA payback.": "احجز مسحًا مجانيًا بالطائرة المسيّرة لدراسة الظلال دون أي التزام. سننشئ نموذجًا معماريًا ثلاثي الأبعاد لسطحك تحديدًا ونحسب صافي توفيرك مع ديوا على 25 عامًا.", "Book Free Drone Survey": "احجز المسح المجاني", "Direct Advisor Hotline": "خط المستشار المباشر", "Sample Dossier": "ملف نموذجي", "Villa Shading Dossier": "ملف تظليل الفيلا", "Included in your complimentary survey:": "ضمن مسحك المجاني:", "3D LIDAR Shadow Modeling": "نمذجة الظلال بـ LiDAR ثلاثي الأبعاد", "Parapet Line Sightline Check": "فحص خط النظر للجدار الساتر", "Hourly Generation Curve in July": "منحنى الإنتاج الساعي في يوليو", "DEWA Shams Metering Forecast": "توقعات القياس الصافي مع ديوا", "Cost: AED 0": "التكلفة: 0 د.إ", "Delivery: 48 Hours": "التسليم: 48 ساعة", "Architectural solar engineering for UAE luxury villas. Flush-mounted, heat-tolerant, and designed for 100% community compliance.": "هندسة طاقة شمسية معمارية لفلل الإمارات الفاخرة. تركيب ملاصق، يتحمل الحرارة، ومصمم لتوافق كامل مع اشتراطات المجمّعات.", "Fictional demonstration project for design showcase.": "مشروع تصوّري للعرض التصميمي فقط.", "Solutions": "الحلول", "Villa Systems": "أنظمة الفلل", "Signature Estates": "العقارات الفاخرة", "Solar Pergolas": "البرجولات الشمسية", "Bespoke Ballasts": "ثقالات مخصصة", "Technology": "التقنية", "3D Roof Simulator": "محاكي السطح ثلاثي الأبعاد", "55°C Heat Curve": "منحنى حرارة 55°م", "EPDM Non-Drill Pads": "وسائد EPDM بلا حفر", "Anti-Glare Glass": "زجاج مضاد للوهج", "Communities": "المجمّعات", "Emirates Hills": "تلال الإمارات", "Dubai Hills Estate": "دبي هيلز إستيت", "Palm Jumeirah": "نخلة جميرا", "Arabian Ranches": "المرابع العربية", "Compliance": "الامتثال", "DEWA Shams Model": "نموذج شمس دبي (ديوا)", "Civil Defense NOC": "عدم ممانعة الدفاع المدني", "HOA Pre-Approval": "موافقة المجمّع المسبقة", "Privacy & Terms": "الخصوصية والشروط", "© 2025 Helio Solar AE · Concept project created by": "© 2025 هيليو سولار · مشروع تصوّري من تصميم", "Your Name": "اسمك", "Mobile / WhatsApp": "الجوال / واتساب", "Villa Community (e.g. Dubai Hills, Emirates Hills)": "مجمّع الفيلا (مثل دبي هيلز، تلال الإمارات)"};
+    const RX = [[/Max (\d+) kWp/,'حتى $1 ك.و.ذ'],[/([\d–-]+) kWp Capacity/,'سعة $1 ك.و.ذ'],[/kWp/g,'ك.و.ذ'],[/(\d+) Modules/,'$1 لوحًا'],[/Yr ([\d.]+) Breakeven/,'التعادل في سنة $1'],[/([\d.]+) Years/,'$1 سنة'],[/([\d.]+)% Bill Offset/,'$1% تغطية من الفاتورة'],[/([\d.]+)% Output/,'إنتاج $1%'],[/(\d+)[–-](\d+) Days/,'$1–$2 أيام'],[/(\d+)[–-](\d+) Weeks/,'$1–$2 أسابيع'],[/AED ([\d,]+\+?)/g,'$1 د.إ'],[/°C/g,'°م'],[/m²/g,'م²'],[/\(Default\)/,'(افتراضي)'],[/\(Helio Low-Profile Ballast\)/,'(ثقالة هيليو منخفضة المظهر)'],[/\(Flush Lay\)/,'(مسطّح)'],[/\(Moderate Tilt\)/,'(ميل متوسط)'],[/\(High Utility Tilt\)/,'(ميل تجاري مرتفع)']];
+    const arOrig = new WeakMap();
+    const arText = t => {
+      const k = t.replace(/\s+/g, ' ').trim();
+      if (AR[k]) return AR[k];
+      const o = RX.reduce((a, [r, v]) => a.replace(r, v), k);
+      return o === k ? null : o;
+    };
+    function arWalk(on) {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) {
+        if (!n.parentElement || n.parentElement.closest('script,style,[data-i18n],.material-symbols-outlined')) continue;
+        if (!on) { if (arOrig.has(n)) { n.nodeValue = arOrig.get(n); arOrig.delete(n); } continue; }
+        if (arOrig.has(n)) continue;
+        const a = arText(n.nodeValue);
+        if (a) { const [, l, r] = n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/); arOrig.set(n, n.nodeValue); n.nodeValue = l + a + r; }
+      }
+      document.querySelectorAll('[data-ph]').forEach(e => { e.placeholder = on ? AR[e.dataset.ph] : e.dataset.ph; });
+      document.querySelectorAll('.material-symbols-outlined').forEach(e => {
+        if (/^arrow_(forward|back|outward)$/.test(e.textContent.trim())) e.classList.toggle('flip', on);
+      });
+    }
+    langBtn.addEventListener('click', () => arWalk(isArabic));
+    let arQ = 0;
+    new MutationObserver(() => {
+      if (!isArabic || arQ) return;
+      arQ = requestAnimationFrame(() => { arQ = 0; arWalk(true); });
+    }).observe(document.body, { childList: true, subtree: true });
+
+    langBtn.addEventListener('click', () => { document.title = isArabic ? 'هيليو — طاقة شمسية معمارية لفلل دبي' : 'Helio — Architectural Villa Solar, Dubai'; });
+
+    // --- 7. Dark mode ---
+    const themeBtn = document.getElementById('themeToggle');
+    const themeIcon = themeBtn.firstElementChild;
+    const syncTheme = () => { themeIcon.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode'; };
+    themeBtn.addEventListener('click', () => {
+      const d = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('helio-theme', d ? 'dark' : 'light'); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    // --- 5. Hero depth: background drifts slower than the page ---
+    const heroBg = document.getElementById('heroBg');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let tick = false;
+      addEventListener('scroll', () => {
+        if (tick) return; tick = true;
+        requestAnimationFrame(() => {
+          heroBg.style.transform = `translate3d(0,${Math.min(scrollY * 0.12, 40)}px,0) scale(1.1)`;
+          tick = false;
+        });
+      }, { passive: true });
+    }
+
+    // --- 6. Motion: count-up (hero), reveals on enter (once) ---
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ease = k => 1 - Math.pow(1 - k, 3);
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const m = el.textContent.match(/^(\D*)([\d.]+)(.*)$/); if (!m || reduced) return;
+      const [, pre, num, post] = m, to = parseFloat(num), dp = (num.split('.')[1] || '').length, t0 = performance.now() + 350;
+      const tick = t => { const k = Math.min(Math.max((t - t0) / 900, 0), 1);
+        el.textContent = pre + (to * ease(k)).toFixed(dp) + post; if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    const targets = [['#why-helio > div:first-child', 'rv'], ['#why-helio .grid > .group', 'rv-img'], ['#steps .grid > div', 'rv'],
+      ['#services > div:first-child', 'rv'], ['#services .service-card', 'rv'], ['#survey-form .relative.z-10 > div', 'rv'],
+      ['main > section:not([id]):not(:nth-of-type(-n+2)) > *', 'rv'], ['footer > *', 'rv']];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      (e.target._k || [e.target]).forEach(x => { x.classList.add('in'); setTimeout(() => x.classList.remove('rv', 'rv-img', 'in'), 1600); });
+    }), { threshold: 0.15 });
+    targets.forEach(([sel, cls]) => document.querySelectorAll(sel).forEach((el, i) => {
+      el.classList.add(cls); el.style.setProperty('--i', Math.min(i, 4));
+      if (cls === 'rv-img') { const h = el.parentElement; (h._k = h._k || []).push(el); io.observe(h); } // clipped nodes have zero visible area: observe the host
+      else io.observe(el);
+    }));
+
+    // --- 6b. Text unravel + number motion (blur to sharp, one curve, one-shot) ---
+    if (!reduced) {
+      const heads = [...document.querySelectorAll('h1, h2')];
+      heads.forEach(h => {
+        let w = 0;
+        const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [];
+        for (let n; (n = tw.nextNode());) if (n.nodeValue.trim()) nodes.push(n);
+        nodes.forEach(n => {
+          const frag = document.createDocumentFragment();
+          n.nodeValue.split(/(\s+)/).forEach(tok => {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) { frag.append(tok); return; }
+            const sp = document.createElement('span'); sp.className = 'sp-w'; sp.textContent = tok;
+            sp.style.setProperty('--w', Math.min(w++, 14)); frag.append(sp);
+          });
+          n.replaceWith(frag);
+        });
+        h.classList.add('sp'); if (h.closest('.hero-in')) h.classList.add('sp-hero');
+      });
+      const sio = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return; sio.unobserve(e.target);
+        e.target.classList.add('in'); setTimeout(() => e.target.classList.add('sp-done'), 2200);
+      }), { threshold: 0.3 });
+      heads.forEach(h => sio.observe(h));
+      // Arabic needs whole text nodes to translate: unsplit on language switch
+      document.addEventListener('click', ev => { if (!ev.target.closest || !ev.target.closest('#' + langBtn.id)) return; heads.forEach(h => {
+        h.querySelectorAll('.sp-w').forEach(x => x.replaceWith(x.textContent)); h.normalize();
+        h.classList.remove('sp', 'sp-hero', 'in', 'sp-done');
+      }); }, true);
+
+      // Static numbers: count up the first time they are seen
+      const outExpo = k => k >= 1 ? 1 : 1 - Math.pow(2, -10 * k);
+      const fmtNum = (v, dp) => v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+      const nums = [];
+      document.querySelectorAll('section span.text-xl.font-extrabold.font-mono').forEach(e => nums.push(e));
+      document.querySelectorAll('#services .text-2xl.font-extrabold.font-sans').forEach(e => { if (!nums.includes(e)) nums.push(e); });
+      const nio = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return; nio.unobserve(e.target);
+        const el = e.target; if (isArabic) return;
+        const m = el.textContent.match(/^(\D*?)(\d[\d,]*\.?\d*)([\s\S]*)$/); if (!m) return;
+        const [, pre, num, post] = m, to = parseFloat(num.replace(/,/g, '')), dp = (num.split('.')[1] || '').length, t0 = performance.now() + 120;
+        const keep = el.textContent; el.classList.add('cu-go');
+        const step = t => { if (isArabic) { el.textContent = keep; return; }
+          const k = Math.min(Math.max((t - t0) / 1000, 0), 1);
+          el.textContent = pre + fmtNum(to * outExpo(k), dp) + post;
+          if (k < 1) requestAnimationFrame(step); else el.textContent = keep; };
+        requestAnimationFrame(step);
+      }), { threshold: 0.6 });
+      [...new Set(nums)].filter(e => /\d/.test(e.textContent) && !e.children.length).forEach(e => { e.classList.add('cu'); nio.observe(e); });
+
+      // Live calculator outputs: glide to the new value when sliders move
+      const live = el => { if (!el) return;
+        const parse = t => parseFloat(t.replace(/,/g, ''));
+        let shown = parse(el.textContent) || 0, last = el.textContent, raf = 0;
+        el.classList.add('cu');
+        new MutationObserver(() => {
+          const t = el.textContent; if (t === last || isArabic) { last = t; return; }
+          const to = parse(t); if (isNaN(to)) return;
+          const from = shown, dp = (t.split('.')[1] || '').length, t0 = performance.now();
+          cancelAnimationFrame(raf);
+          const step = now => { const k = Math.min((now - t0) / 450, 1), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+            last = k < 1 ? fmtNum(v, dp) : t; shown = k < 1 ? v : to; el.textContent = last; if (k < 1) raf = requestAnimationFrame(step); };
+          raf = requestAnimationFrame(step);
+        }).observe(el, { childList: true, characterData: true, subtree: true });
+      };
+      ['outNetSavings', 'outPayback'].forEach(id => live(document.getElementById(id)));
+    }
+
+    // --- 6c. Section panel reveal + typed secondary text (ease-in-out) ---
+    if (!reduced) {
+      const secs = [...document.querySelectorAll('main > section')].slice(1);
+      const pio = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return; pio.unobserve(e.target);
+        const p = e.target._p; p.classList.remove('rv', 'rv-img'); p.classList.add('sec-on');
+        setTimeout(() => p.classList.remove('sec-p', 'sec-on'), 1500);
+      }), { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+      secs.forEach(sec => { const p = sec.firstElementChild;
+        if (!p || p.tagName !== 'DIV' || !/rounded-4xl/.test(p.className)) return;
+        p.classList.remove('rv', 'rv-img'); p.classList.add('sec-p'); sec._p = p; pio.observe(sec); });
+
+      const inOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // ease-in-out cubic
+      const tws = [];
+      document.querySelectorAll('main p, .hero-in p').forEach(p => {
+        if (p.closest('footer, form, #calculator') || p.children.length || /text-\[1[01]px\]|marquee/.test(p.className + (p.dataset.i18n || ''))) return;
+        const full = p.textContent.replace(/\s+/g, ' ').trim(); if (full.length < 40) return;
+        const mk = (c, t, hid) => { const e = document.createElement('span'); e.className = c; e.textContent = t; if (hid) e.setAttribute('aria-hidden', 'true'); return e; };
+        const vis = mk('tv', '', 1), cur = mk('tc', '', 1), rest = mk('th', full, 1);
+        p.textContent = ''; p.classList.add('tw'); p.append(mk('sr', full), vis, cur, rest);
+        tws.push({ p, full, vis, rest, done: false }); });
+      const settle = t => { t.done = true; t.p.classList.remove('tw', 'tw-run'); t.p.textContent = t.full; twio.unobserve(t.p); };
+      const twio = new IntersectionObserver(es => es.forEach((e, idx) => {
+        if (!e.isIntersecting) return; twio.unobserve(e.target);
+        const t = tws.find(x => x.p === e.target); if (!t || t.done) return;
+        if (isArabic) { settle(t); return; }
+        const dur = Math.min(1100, Math.max(550, t.full.length * 9));
+        const t0 = performance.now() + (t.p.closest('.hero-in') ? 800 : 150 + idx * 80 + (t.p.closest('.sec-p') ? 200 : 0)); t.p.classList.add('tw-run');
+        const step = now => { if (t.done) return;
+          const k = Math.min(Math.max((now - t0) / dur, 0), 1), n = Math.round(t.full.length * inOut(k));
+          t.vis.textContent = t.full.slice(0, n); t.rest.textContent = t.full.slice(n);
+          if (k < 1) requestAnimationFrame(step); else settle(t); };
+        requestAnimationFrame(step);
+      }), { threshold: 0.5 });
+      tws.forEach(t => twio.observe(t.p));
+      // language switch: return every typed paragraph to a plain text node before translating
+      document.addEventListener('click', ev => { if (!ev.target.closest || !ev.target.closest('#' + langBtn.id)) return;
+        tws.forEach(t => { if (!t.done) settle(t); }); }, true);
+    }
+    // keep input labels in sync with translated placeholders
+    langBtn.addEventListener('click', () => setTimeout(() => document.querySelectorAll('[data-ph]').forEach(e => e.setAttribute('aria-label', e.placeholder)), 0));
+
+    // --- 7. Interaction layer: progress, scroll-spy, parallax, tilt, arrows, working form ---
+    const bar = Object.assign(document.createElement('div'), { id: 'progress' });
+    document.body.prepend(bar);
+    const imgs = [...document.querySelectorAll('#why-helio .grid > .group img')];
+    if (!reduced) imgs.forEach(i => { i.style.scale = 1.1; });
+    let raf2 = 0;
+    const onScroll = () => { raf2 = 0;
+      bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+      if (!reduced) imgs.forEach(i => { const r = i.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = Math.max(-.8, Math.min(.8, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
+        i.style.translate = `0 ${-p * 24}px`; });
+    };
+    addEventListener('scroll', () => { raf2 = raf2 || requestAnimationFrame(onScroll); }, { passive: true });
+    onScroll();
+
+    const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+    const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
+      navLinks.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id))); }),
+      { rootMargin: '-45% 0px -50% 0px' });
+    navLinks.forEach(a => { const t = a.hash.length > 1 && document.querySelector(a.hash); if (t) spy.observe(t); });
+
+    document.querySelectorAll('.material-symbols-outlined').forEach(i => {
+      const t = i.textContent.trim();
+      if (t === 'arrow_forward') i.classList.add('nudge'); else if (t === 'arrow_back') i.classList.add('nudge', 'nudge-b');
+    });
+
+    if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches)
+      document.querySelectorAll('.service-card').forEach(c => {
+        c.addEventListener('pointerenter', () => { c.style.transition = 'transform .15s ease-out'; });
+        c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect();
+          c.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 8}deg)`; });
+        c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+      });
+
+    // Survey form: validate, shake on error, honest success state (concept page: nothing is sent)
+    Object.assign(AR, {
+      'Please add your name and a valid mobile number.': 'يرجى إدخال اسمك ورقم جوال صحيح.',
+      'Thanks {n}, request noted. This is a concept page, so nothing is sent.': 'شكرًا {n}، تم تسجيل الطلب. هذه صفحة تجريبية ولا يُرسل شيء.',
+      'Request noted': 'تم تسجيل الطلب',
+      'Could not send. Please try again or call us.': 'تعذّر الإرسال. حاول مرة أخرى أو اتصل بنا.',
+      'Thanks {n}, we will contact you shortly.': 'شكرًا {n}، سنتواصل معك قريبًا.'
+    });
+    const tr = k => (isArabic && AR[k]) || k;
+    const FORM_ENDPOINT = ''; // paste your Formspree / Netlify / API URL here; empty = demo mode, nothing is sent
+    const sf = document.getElementById('survey-form');
+    const [fName, fPhone] = sf.querySelectorAll('input');
+    const sBtn = sf.querySelector('button[type="button"]');
+    const note = Object.assign(document.createElement('p'), { className: 'text-xs min-h-4 text-white/80' });
+    note.setAttribute('role', 'status'); note.setAttribute('aria-live', 'polite');
+    sBtn.parentElement.before(note);
+    [fName, fPhone].forEach(f => f.addEventListener('input', () => { f.classList.remove('nope'); f.removeAttribute('aria-invalid'); }));
+    sBtn.addEventListener('click', async () => {
+      const bad = [fName.value.trim().length < 2 ? fName : null, fPhone.value.replace(/\D/g, '').length < 7 ? fPhone : null].filter(Boolean);
+      if (bad.length) { bad.forEach(f => { f.classList.remove('nope'); void f.offsetWidth; f.classList.add('nope'); f.setAttribute('aria-invalid', 'true'); });
+        note.textContent = tr('Please add your name and a valid mobile number.'); bad[0].focus(); return; }
+      if (FORM_ENDPOINT) {
+        sBtn.disabled = true;
+        try {
+          const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ name: fName.value.trim(), phone: fPhone.value.trim(), community: sf.querySelectorAll('input')[2]?.value.trim() || '' }) });
+          if (!r.ok) throw new Error(r.status);
+        } catch (e) { sBtn.disabled = false; note.textContent = tr('Could not send. Please try again or call us.'); return; }
+        note.textContent = tr('Thanks {n}, we will contact you shortly.').replace('{n}', fName.value.trim());
+      } else note.textContent = tr('Thanks {n}, request noted. This is a concept page, so nothing is sent.').replace('{n}', fName.value.trim());
+      sBtn.firstElementChild.textContent = tr('Request noted'); sBtn.lastElementChild.textContent = 'check'; sBtn.disabled = true;
+    });
+  </script>
+</body></html>
