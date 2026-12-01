@@ -278,6 +278,13 @@
     @media (min-width: 1024px) { .hero-panels { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; } }
     .hero-vignette { background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.45) 40%, rgba(0,0,0,0) 72%) !important; }
     @media (prefers-reduced-motion: reduce) { .hero-panels { animation: none; } }
+    /* Why Helio: blur-only reveal. No slide, no clip, no per-word lift. */
+    #why-helio .rv { translate: none !important; }
+    #why-helio .sp:not(.in) .sp-w { transform: none !important; }
+    #why-helio .sp .sp-w { transition-property: opacity, filter; }
+    .js #why-helio .rv-img { clip-path: none !important; opacity: 0; filter: blur(14px); transition: opacity var(--d-reveal) var(--e), filter var(--d-reveal) var(--e); transition-delay: calc(var(--i, 0) * var(--stag)); }
+    .js #why-helio .rv-img.in { opacity: 1; filter: blur(0); }
+    @media (prefers-reduced-motion: reduce) { .js #why-helio .rv-img { opacity: 1; filter: none; transition: none; } }
     /* Icons never widen a layout, even when the icon font is slow or blocked */
     .material-symbols-outlined { width: 1em; height: 1em; overflow: hidden; white-space: nowrap; line-height: 1; }
     /* Header fits every width: the hero carries the CTA on phones, nav tightens between 1024 and 1279 */
